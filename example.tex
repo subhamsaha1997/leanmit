@@ -1,0 +1,330 @@
+\documentclass[10pt]{beamer}
+% \documentclass[aspectratio=169,11pt]{beamer}
+
+% Your custom theme
+\usetheme{leanmit}
+
+% Optional packages for the example
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+\title{A Clean Presentation}
+\subtitle{An example presentation using the Lean MIT Beamer theme}
+\author{John Doe}
+\institute{Massachusetts Institute of Technology}
+\date{\today}
+
+\begin{document}
+
+% ------------------------------------------------
+% TITLE
+% ------------------------------------------------
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+
+% ------------------------------------------------
+% OUTLINE
+% ------------------------------------------------
+
+\begin{frame}{Overview}
+
+	\begin{enumerate}
+		\item Motivation
+		\item A simple framework
+		\item Experimental results
+		\item Conclusions
+	\end{enumerate}
+
+	\vfill
+
+	\begin{highlightbox}
+		\textbf{Central idea:}
+		Keep the model simple enough that we can understand why it works.
+	\end{highlightbox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% MOTIVATION
+% ------------------------------------------------
+
+\section{Motivation}
+
+\begin{frame}{Why simplicity matters}
+
+	Modern machine-learning systems can be remarkably powerful,
+	but their complexity makes them difficult to reason about.
+
+	\vspace{0.5cm}
+
+	\begin{itemize}
+		\item Large models can hide important assumptions.
+		\item More parameters do not necessarily mean better decisions.
+		\item Interpretability becomes increasingly important in high-stakes settings.
+	\end{itemize}
+
+	\vspace{0.4cm}
+
+	\begin{alertbox}
+		\textbf{Question:}
+		Can we obtain competitive performance with a substantially
+		simpler model?
+	\end{alertbox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% THREE COLUMNS
+% ------------------------------------------------
+
+\begin{frame}{Three principles}
+
+	\begin{columns}[T]
+
+		\begin{column}{0.31\textwidth}
+			\begin{examplebox}
+				\centering
+				\textbf{01}\\[0.15cm]
+				Simple\\
+				representations
+			\end{examplebox}
+
+			\vspace{0.25cm}
+
+			Use features that have a clear
+			interpretation.
+		\end{column}
+
+		\begin{column}{0.31\textwidth}
+			\begin{highlightbox}
+				\centering
+				\textbf{02}\\[0.15cm]
+				Explicit\\
+				assumptions
+			\end{highlightbox}
+
+			\vspace{0.25cm}
+
+			Make modeling assumptions
+			visible and testable.
+		\end{column}
+
+		\begin{column}{0.31\textwidth}
+			\begin{alertbox}
+				\centering
+				\textbf{03}\\[0.15cm]
+				Careful\\
+				evaluation
+			\end{alertbox}
+
+			\vspace{0.25cm}
+
+			Measure what actually matters,
+			not just what is easy to measure.
+		\end{column}
+
+	\end{columns}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% FRAMEWORK
+% ------------------------------------------------
+
+\section{Framework}
+
+\begin{frame}{A simple predictive framework}
+
+	Suppose our prediction is
+
+	\[
+		\hat{y} = f(x;\theta)
+	\]
+
+	where $x$ represents the observed data and $\theta$ represents
+	the model parameters.
+
+	\vspace{0.3cm}
+
+	We estimate $\theta$ by minimizing
+
+	\[
+		\mathcal{L}(\theta)
+		=
+		\frac{1}{n}
+		\sum_{i=1}^{n}
+		\ell\!\left(
+		y_i,
+		f(x_i;\theta)
+		\right).
+	\]
+
+	\vspace{0.3cm}
+
+	\begin{highlightbox}
+		The important design choice is not the optimization algorithm.
+		It is the structure imposed on $f$.
+	\end{highlightbox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% BLOCKS
+% ------------------------------------------------
+
+\begin{frame}{Three types of evidence}
+
+	\begin{block}{Theoretical evidence}
+		The model satisfies a useful property under clearly stated
+		assumptions.
+	\end{block}
+
+	\vspace{0.15cm}
+
+	\begin{alertblock}{Empirical evidence}
+		Performance improves consistently across independent datasets.
+	\end{alertblock}
+
+	\vspace{0.15cm}
+
+	\begin{exampleblock}{Practical evidence}
+		The method is easier to deploy, debug, and communicate.
+	\end{exampleblock}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% RESULTS
+% ------------------------------------------------
+
+\section{Results}
+
+\begin{frame}{Experimental results}
+
+	\centering
+
+	\begin{tabular}{lccc}
+		\toprule
+		Method   & Accuracy & Parameters & Interpretability \\
+		\midrule
+		Baseline & 82.1\%   & 1.2M       & Low              \\
+		Proposed & 84.7\%   & 48K        & High             \\
+		Oracle   & 87.3\%   & 8.4M       & Low              \\
+		\bottomrule
+	\end{tabular}
+
+	\vspace{0.6cm}
+
+	\begin{examplebox}
+		\centering
+		\textbf{+2.6 percentage points}\\
+		over the baseline with approximately
+		\textbf{25$\times$ fewer parameters}.
+	\end{examplebox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% KEY RESULT
+% ------------------------------------------------
+
+\begin{frame}{The key result}
+
+	\centering
+
+	\vspace{0.4cm}
+
+	{\fontsize{42}{48}\selectfont
+		\textcolor{mitred}{84.7\%}
+	}
+
+	\vspace{0.2cm}
+
+	{\Large test accuracy}
+
+	\vspace{0.8cm}
+
+	\begin{itemize}
+		\item Better than the baseline.
+		\item Much smaller model.
+		\item Easier to inspect and reproduce.
+	\end{itemize}
+
+	\vspace{0.4cm}
+
+	\begin{alertbox}
+		\centering
+		\textbf{Performance is not the only objective.}
+	\end{alertbox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% TAKEAWAYS
+% ------------------------------------------------
+
+\section{Conclusion}
+
+\begin{frame}{Takeaways}
+
+	\begin{enumerate}
+		\item \textbf{Keep representations simple.}
+
+		      \vspace{0.15cm}
+
+		\item \textbf{Make assumptions explicit.}
+
+		      \vspace{0.15cm}
+
+		\item \textbf{Evaluate both performance and usability.}
+	\end{enumerate}
+
+	\vspace{0.5cm}
+
+	\begin{highlightbox}
+		\textbf{Bottom line:}
+		A smaller model can be a better scientific instrument,
+		even when it is not the largest model on the benchmark.
+	\end{highlightbox}
+
+\end{frame}
+
+
+% ------------------------------------------------
+% FINAL SLIDE
+% ------------------------------------------------
+
+\begin{frame}
+	\centering
+
+	\vspace{1cm}
+
+	{\fontsize{36}{42}\selectfont
+		\textcolor{mitmaroon}{Thank you}
+	}
+
+	\vspace{0.5cm}
+
+	{\Large Questions?}
+
+	\vfill
+
+	\textcolor{mitgrey}{
+		John Doe \quad|\quad
+		Massachusetts Institute of Technology
+	}
+
+\end{frame}
+
+\end{document}

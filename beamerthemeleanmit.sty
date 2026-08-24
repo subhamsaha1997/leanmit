@@ -1,0 +1,98 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeleanmit}[2026/07/07 v0.1 Lean MIT-style Beamer theme]
+
+% Compile with LuaLaTeX or XeLaTeX.
+
+% ---------- Fonts ----------
+\RequirePackage{fontspec}
+\setmainfont{Cormorant Garamond}[
+	UprightFont    = *-Regular,
+	BoldFont       = *-Bold,
+	ItalicFont     = *-Italic,
+	BoldItalicFont = *-BoldItalic,
+	Ligatures      = TeX
+]
+
+% ---------- Text alignment ----------
+\RequirePackage{ragged2e}
+\justifying
+
+% ---------- Colored boxes ----------
+\RequirePackage{tcolorbox}
+
+\newtcolorbox{alertbox}[1][]{
+	colback=red!5!white,
+	colframe=red!75!black,
+	boxrule=0.5mm,
+	#1
+}
+
+\newtcolorbox{highlightbox}[1][]{
+	colback=blue!5!white,
+	colframe=blue!75!black,
+	boxrule=0.5mm,
+	#1
+}
+
+\newtcolorbox{examplebox}[1][]{
+	colback=green!5!white,
+	colframe=green!75!black,
+	boxrule=0.5mm,
+	#1
+}
+
+% ---------- TikZ footline ----------
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+\beamertemplatenavigationsymbolsempty
+
+\setbeamertemplate{footline}{
+	\begin{tikzpicture}[remember picture, overlay]
+		\node[draw, circle, inner sep=2pt, minimum size=0.25cm, anchor=north east]
+		at ([xshift=-0.3cm, yshift=-0.2cm]current page.north east) {\insertframenumber};
+	\end{tikzpicture}
+}
+
+% ---------- List labels ----------
+% \RequirePackage[shortlabels]{enumitem}
+%
+% \setlist[itemize,1]{label=$\bullet$}
+% \setlist[itemize,2]{label=$\textbullet$}
+% \setlist[itemize,3]{label=$\rightarrow$}
+% ---------- List labels ----------
+\setbeamertemplate{itemize item}{\color{mitred}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{mitmaroon}$\textbullet$}
+\setbeamertemplate{itemize subsubitem}{\color{mitgrey}$\rightarrow$}
+
+% ---------- MIT-inspired color palette ----------
+\definecolor{mitmaroon}{HTML}{750013}
+\definecolor{mitred}{HTML}{FF1323}
+\definecolor{mitgrey}{HTML}{8B959E}
+
+% ---------- Beamer colors ----------
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=mitmaroon}
+
+\setbeamercolor{title}{fg=mitred}
+\setbeamercolor{subtitle}{fg=mitgrey}
+\setbeamercolor{author}{fg=mitgrey}
+\setbeamercolor{date}{fg=mitgrey}
+\setbeamercolor{frametitle}{fg=mitmaroon,bg=white}
+
+\setbeamercolor{block title}{fg=mitmaroon,bg=white}
+\setbeamercolor{block body}{fg=black,bg=mitgrey!10!white}
+
+\setbeamercolor{block title alerted}{fg=mitred,bg=white}
+\setbeamercolor{block body alerted}{fg=black,bg=mitred!8!white}
+
+\setbeamercolor{block title example}{fg=green!50!black,bg=white}
+\setbeamercolor{block body example}{fg=black,bg=green!8!white}
+
+\setbeamercolor{itemize item}{fg=mitred}
+\setbeamercolor{itemize subitem}{fg=mitmaroon}
+\setbeamercolor{itemize subsubitem}{fg=mitgrey}
+\setbeamercolor{alerted text}{fg=mitred}
+
+\endinput
+
