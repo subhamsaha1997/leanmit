@@ -47,10 +47,37 @@
 
 \beamertemplatenavigationsymbolsempty
 
+% ---------- Progress bar footline ----------
 \setbeamertemplate{footline}{
 	\begin{tikzpicture}[remember picture, overlay]
-		\node[draw, circle, inner sep=2pt, minimum size=0.25cm, anchor=north east]
-		at ([xshift=-0.3cm, yshift=-0.2cm]current page.north east) {\insertframenumber};
+
+		\pgfmathsetlengthmacro{\progresswidth}{
+			\paperwidth * \insertframenumber / \inserttotalframenumber
+		}
+
+		% Background bar
+		\fill[mitgrey!20]
+		(current page.south west)
+		rectangle
+		([yshift=2pt]current page.south east);
+
+		% Filled portion
+		\fill[mitred]
+		(current page.south west)
+		rectangle
+		([xshift=\progresswidth,yshift=2pt]current page.south west);
+
+		% Frame number
+		\node[
+			draw=mitmaroon,
+			circle,
+			inner sep=2pt,
+			minimum size=0.25cm,
+			anchor=south east
+		]
+		at ([xshift=-0.3cm,yshift=0.25cm]current page.south east)
+		{\insertframenumber};
+
 	\end{tikzpicture}
 }
 
