@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.0 Warm MIT light and dark theme]
+\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.1 Colorful mathematical light and dark theme]
 
 \RequirePackage{iftex}
 \ifPDFTeX
@@ -7,6 +7,7 @@
     {Select LuaLaTeX or XeLaTeX in your editor.}
   \expandafter\endinput
 \fi
+\PassOptionsToPackage{no-math}{fontspec}
 \RequirePackage{fontspec}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins}
@@ -28,63 +29,74 @@
 \DeclareOptionBeamer{figurepanels}[true]{\csname leanmit@figurepanels#1\endcsname}
 \ProcessOptionsBeamer
 
-% Display serif and readable sans serif; no proprietary fonts are required.
+% A consistent Computer Modern-derived family for text and mathematics.
+% Keep traditional LaTeX math commands and AMS symbols; no unicode-math needed.
 \ifleanmit@fonts
-  \IfFontExistsTF{Cormorant Garamond}
-    {\setmainfont{Cormorant Garamond}[Ligatures=TeX]}
-    {\IfFontExistsTF{TeX Gyre Pagella}
-      {\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]}
-      {\setmainfont{Latin Modern Roman}[Ligatures=TeX]}}
-  \IfFontExistsTF{TeX Gyre Heros}
-    {\setsansfont{TeX Gyre Heros}[Ligatures=TeX]}
-    {\IfFontExistsTF{NimbusSans-Regular.otf}
-      {\setsansfont{NimbusSans-Regular.otf}[Ligatures=TeX,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]}
-      {\setsansfont{Latin Modern Sans}[Ligatures=TeX]}}
+  \RequirePackage{lmodern}
+  \usefonttheme{serif}
+  \usefonttheme{professionalfonts}
+  \setmainfont{Latin Modern Roman}[Ligatures=TeX]
+  \setsansfont{Latin Modern Sans}[Ligatures=TeX]
+  \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+  \linespread{1.06}
 \fi
 
-% MIT core colors are fixed; semantic colors adapt to the viewing mode.
+% Catppuccin Latte / Mocha accents; MIT red remains an institutional mark.
+% White is retained for the light canvas so imported white figures blend.
 \definecolor{mitred}{HTML}{750014}
 \definecolor{mitgrey}{HTML}{8B959E}
 \colorlet{mitmaroon}{mitred}
-\definecolor{espresso}{HTML}{24201E}
-\definecolor{inknavy}{HTML}{263B50}
-\definecolor{linen}{HTML}{F2EEE8}
-\definecolor{blush}{HTML}{F5E7E8}
-\definecolor{leanmit@rose}{HTML}{E4A0AA}
-\definecolor{leanmit@ivory}{HTML}{EEEAE4}
-\definecolor{leanmit@charcoal}{HTML}{20252B}
-\definecolor{leanmit@slate}{HTML}{2B323A}
-\definecolor{leanmit@burgundy}{HTML}{39292F}
-\definecolor{leanmit@mutedlight}{HTML}{59636C}
-\definecolor{leanmit@muteddark}{HTML}{B6BDC4}
+\definecolor{espresso}{HTML}{4C4F69}
+\definecolor{inknavy}{HTML}{1E66F5}
+\definecolor{linen}{HTML}{EFF1F5}
+\definecolor{blush}{HTML}{F5E7EE}
+\definecolor{leanmit@mutedlight}{HTML}{5C5F77}
+\definecolor{leanmit@blue}{HTML}{1E66F5}
+\definecolor{leanmit@mauve}{HTML}{8839EF}
+\definecolor{leanmit@teal}{HTML}{179299}
+\definecolor{leanmit@green}{HTML}{40A02B}
+\definecolor{leanmit@peach}{HTML}{FE640B}
+\definecolor{leanmit@red}{HTML}{D20F39}
+\definecolor{leanmit@base}{HTML}{1E1E2E}
+\definecolor{leanmit@ivory}{HTML}{CDD6F4}
+\definecolor{leanmit@muteddark}{HTML}{BAC2DE}
 \colorlet{leanmit@background}{white}
 \colorlet{leanmit@text}{espresso}
-\colorlet{leanmit@heading}{inknavy}
-\colorlet{leanmit@accent}{mitred}
 \colorlet{leanmit@muted}{leanmit@mutedlight}
-\colorlet{leanmit@surface}{linen}
-\colorlet{leanmit@highlight}{blush}
-\colorlet{leanmit@rule}{mitgrey!35!white}
 \ifleanmit@dark
-  \colorlet{leanmit@background}{leanmit@charcoal}
+  \definecolor{leanmit@blue}{HTML}{89B4FA}
+  \definecolor{leanmit@mauve}{HTML}{CBA6F7}
+  \definecolor{leanmit@teal}{HTML}{94E2D5}
+  \definecolor{leanmit@green}{HTML}{A6E3A1}
+  \definecolor{leanmit@peach}{HTML}{FAB387}
+  \definecolor{leanmit@red}{HTML}{F38BA8}
+  \colorlet{leanmit@background}{leanmit@base}
   \colorlet{leanmit@text}{leanmit@ivory}
-  \colorlet{leanmit@heading}{leanmit@ivory}
-  \colorlet{leanmit@accent}{leanmit@rose}
   \colorlet{leanmit@muted}{leanmit@muteddark}
-  \colorlet{leanmit@surface}{leanmit@slate}
-  \colorlet{leanmit@highlight}{leanmit@burgundy}
-  \colorlet{leanmit@rule}{mitgrey!35!leanmit@charcoal}
+\fi
+\colorlet{leanmit@heading}{leanmit@mauve}
+\colorlet{leanmit@accent}{leanmit@red}
+\colorlet{leanmit@rule}{mitgrey!30!leanmit@background}
+% Tinted blocks are distinct, with readable title shades in light mode.
+\colorlet{leanmit@surface}{leanmit@blue!9!leanmit@background}
+\colorlet{leanmit@highlight}{leanmit@red!9!leanmit@background}
+\colorlet{leanmit@example}{leanmit@teal!10!leanmit@background}
+\colorlet{leanmit@blockheading}{leanmit@blue}
+\colorlet{leanmit@exampleheading}{leanmit@teal}
+\ifleanmit@dark\else
+  \colorlet{leanmit@blockheading}{leanmit@blue!80!black}
+  \colorlet{leanmit@exampleheading}{leanmit@teal!75!black}
 \fi
 % Legacy palette names remain available to existing presentations.
 \colorlet{coral}{leanmit@accent}
 \colorlet{slate}{leanmit@muted}
-\colorlet{saffron}{leanmit@accent}
+\colorlet{saffron}{leanmit@peach}
 
 \setbeamercolor{normal text}{fg=leanmit@text,bg=leanmit@background}
 \setbeamercolor{background canvas}{bg=leanmit@background}
 \setbeamercolor{structure}{fg=leanmit@heading}
 \setbeamercolor{alerted text}{fg=leanmit@accent}
-\setbeamercolor{example text}{fg=leanmit@heading}
+\setbeamercolor{example text}{fg=leanmit@exampleheading}
 \setbeamercolor{title}{fg=leanmit@heading}
 \setbeamercolor{subtitle}{fg=leanmit@muted}
 \setbeamercolor{frametitle}{fg=leanmit@heading,bg=leanmit@background}
@@ -101,17 +113,17 @@
 \setbeamercolor{bibliography entry title}{fg=leanmit@heading}
 \setbeamercolor{bibliography entry location}{fg=leanmit@muted}
 \setbeamercolor{bibliography entry note}{fg=leanmit@muted}
-\setbeamercolor{block title}{fg=leanmit@heading,bg=leanmit@surface}
+\setbeamercolor{block title}{fg=leanmit@blockheading,bg=leanmit@surface}
 \setbeamercolor{block body}{fg=leanmit@text,bg=leanmit@surface}
 \setbeamercolor{block title alerted}{fg=leanmit@accent,bg=leanmit@highlight}
 \setbeamercolor{block body alerted}{fg=leanmit@text,bg=leanmit@highlight}
-\setbeamercolor{block title example}{fg=leanmit@heading,bg=leanmit@surface}
-\setbeamercolor{block body example}{fg=leanmit@text,bg=leanmit@surface}
+\setbeamercolor{block title example}{fg=leanmit@exampleheading,bg=leanmit@example}
+\setbeamercolor{block body example}{fg=leanmit@text,bg=leanmit@example}
 
 \setbeamerfont{title}{family=\rmfamily,series=\bfseries,size={\fontsize{28}{32}}}
-\setbeamerfont{subtitle}{family=\sffamily,series=\mdseries,size=\normalsize}
-\setbeamerfont{frametitle}{family=\sffamily,series=\bfseries,size={\fontsize{15}{18}}}
-\setbeamerfont{framesubtitle}{family=\sffamily,series=\mdseries,size=\small}
+\setbeamerfont{subtitle}{family=\rmfamily,series=\mdseries,size=\normalsize}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\bfseries,size={\fontsize{16}{19}}}
+\setbeamerfont{framesubtitle}{family=\rmfamily,series=\mdseries,size=\small}
 \setbeamerfont{author}{size=\normalsize}
 \setbeamerfont{institute}{size=\small}
 \setbeamerfont{date}{size=\small}
@@ -157,7 +169,9 @@
 
 \setbeamertemplate{title page}{%
   \vbox{}\vfill
-  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
+  {\color{mitred}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
+   \color{leanmit@mauve}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
+   \color{leanmit@teal}\rule{.045\textwidth}{2pt}\par}
   \vskip1.2em
   {\raggedright\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
   \ifx\insertsubtitle\@empty\else
@@ -180,7 +194,9 @@
 
 \setbeamertemplate{section page}{%
   \vbox{}\vfill
-  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
+  {\color{mitred}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
+   \color{leanmit@mauve}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
+   \color{leanmit@teal}\rule{.045\textwidth}{2pt}\par}
   \vskip1em
   {\color{leanmit@muted}\small SECTION \insertsectionnumber\par}
   \vskip.5em
@@ -217,7 +233,7 @@
           \paperwidth * min(1,max(0,\insertframenumber/max(1,\insertmainframenumber)))}
         \fill[leanmit@rule] (current page.south west)
           rectangle ([yshift=1.1pt]current page.south east);
-        \fill[leanmit@accent] (current page.south west)
+        \fill[leanmit@mauve] (current page.south west)
           rectangle ([xshift=\leanmit@progresswidth,yshift=1.1pt]current page.south west);
       \end{tikzpicture}%
     \fi
@@ -229,22 +245,26 @@
   left=9pt,right=9pt,top=7pt,bottom=7pt,boxsep=0pt,
   before skip=.6em,after skip=.6em,fontupper=\normalsize,
   coltext=leanmit@text,before upper={\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+% Respect ordinary \setbeamercolor customizations as well as theme defaults.
 \newcommand{\leanmit@blockbegin}[2]{%
-  \begin{tcolorbox}[leanmit box,colback=#1,borderline west={1.2pt}{0pt}{#2}]
-  {\usebeamerfont{block title}\color{#2}\insertblocktitle\par}\smallskip
+  \usebeamercolor{#1}\colorlet{leanmit@localheading}{fg}%
+  \usebeamercolor{#2}\colorlet{leanmit@localback}{bg}\colorlet{leanmit@localtext}{fg}%
+  \begin{tcolorbox}[leanmit box,colback=leanmit@localback,coltext=leanmit@localtext,
+      borderline west={1.4pt}{0pt}{leanmit@localheading}]
+  {\usebeamerfont{block title}\color{leanmit@localheading}\insertblocktitle\par}\smallskip
   \usebeamerfont{block body}}
-\setbeamertemplate{block begin}{\leanmit@blockbegin{leanmit@surface}{leanmit@heading}}
+\setbeamertemplate{block begin}{\leanmit@blockbegin{block title}{block body}}
 \setbeamertemplate{block end}{\end{tcolorbox}}
-\setbeamertemplate{block alerted begin}{\leanmit@blockbegin{leanmit@highlight}{leanmit@accent}}
+\setbeamertemplate{block alerted begin}{\leanmit@blockbegin{block title alerted}{block body alerted}}
 \setbeamertemplate{block alerted end}{\end{tcolorbox}}
-\setbeamertemplate{block example begin}{\leanmit@blockbegin{leanmit@surface}{leanmit@muted}}
+\setbeamertemplate{block example begin}{\leanmit@blockbegin{block title example}{block body example}}
 \setbeamertemplate{block example end}{\end{tcolorbox}}
 \newtcolorbox{highlightbox}[1][]{leanmit box,colback=leanmit@surface,
-  borderline west={1.2pt}{0pt}{leanmit@heading},#1}
+  borderline west={1.4pt}{0pt}{leanmit@blockheading},#1}
 \newtcolorbox{alertbox}[1][]{leanmit box,colback=leanmit@highlight,
   borderline west={1.2pt}{0pt}{leanmit@accent},#1}
-\newtcolorbox{examplebox}[1][]{leanmit box,colback=leanmit@surface,
-  borderline west={1.2pt}{0pt}{leanmit@muted},#1}
+\newtcolorbox{examplebox}[1][]{leanmit box,colback=leanmit@example,
+  borderline west={1.4pt}{0pt}{leanmit@exampleheading},#1}
 
 % Figures are white panels, including captions. Do not alter image bytes,
 % transparency, graphics options, or inline images outside a figure.

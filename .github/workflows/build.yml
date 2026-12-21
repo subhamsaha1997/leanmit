@@ -11,13 +11,13 @@ jobs:
       - name: Install TeX
         run: |
           sudo apt-get update
-          sudo apt-get install -y latexmk texlive-luatex texlive-xetex texlive-latex-extra texlive-fonts-recommended
+          sudo apt-get install -y latexmk texlive-luatex texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern
       - name: Build both modes and compatibility samples
         run: |
           latexmk -${{ matrix.engine }} -interaction=nonstopmode -halt-on-error example.tex example-dark.tex
           latexmk -${{ matrix.engine }} -interaction=nonstopmode -halt-on-error -jobname=smoke-light tests/smoke.tex
           latexmk -${{ matrix.engine }} -interaction=nonstopmode -halt-on-error -jobname=smoke-dark -usepretex='\def\DarkTest{1}' tests/smoke.tex
-          if grep -E 'Overfull|Missing character' example.log example-dark.log smoke-light.log smoke-dark.log; then exit 1; fi
+          if grep -E 'Overfull|Missing character|LaTeX Font Warning' example.log example-dark.log smoke-light.log smoke-dark.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: theme-previews-${{ matrix.engine }}

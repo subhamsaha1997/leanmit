@@ -1,9 +1,9 @@
 # Lean MIT
 
-A Beamer theme for research talks, with warm light and charcoal dark editions.
-MIT red and silver gray sit alongside muted navy, linen, and blush. The layout
-uses a display serif for opening and section slides and a readable sans serif
-for content. It is MIT-inspired, not an official MIT template.
+A colorful Beamer theme for mathematical and scientific talks. Catppuccin
+Latte accents in light mode pair with Mocha accents on a deep dark background.
+Latin Modern provides consistent text and mathematics; a small MIT-red mark
+retains the institutional connection. This is not an official MIT template.
 
 | Light | Dark |
 | --- | --- |
@@ -90,10 +90,16 @@ The defaults are sufficient for a complete talk. Options can be combined:
 | `figurepanels=false` | `true` | Leave standard figure backgrounds unchanged |
 | `fonts=false` | `true` | Keep the document's font choices |
 
-Font selection uses Cormorant Garamond when installed, with TeX Gyre Pagella
-or Latin Modern Roman as fallbacks. Body text uses TeX Gyre Heros, Nimbus Sans,
-or Latin Modern Sans, in that order. No proprietary font is required.
-Mathematics retains Beamer's standard math setup.
+Latin Modern Roman is used for body text and headings, Latin Modern Mono for
+code, and the matching traditional Latin Modern mathematics fonts for equations.
+The family is included in standard TeX distributions; no system-font installation
+or proprietary font is needed. Bold headings, slightly more generous leading,
+and consistent serif typography keep mathematical slides coherent.
+
+The theme uses `lmodern` with Beamer's serif and professional-font settings,
+retaining traditional LaTeX and AMS math commands (including `\mathbb`,
+`\mathcal`, `\boldsymbol`, and matrices). It does not load `unicode-math`.
+`fonts=false` leaves font selection and math setup to the document.
 
 Native `block`, `alertblock`, `exampleblock`, and theorem environments share
 consistent spacing and padding. The old `alertbox`, `highlightbox`, and
@@ -104,28 +110,37 @@ emphasis in either mode, prefer `\alert` over a hard-coded color.
 
 ## Palette
 
-MIT core colors follow the [MIT Brand Guide](https://brand.mit.edu/color/).
-Silver gray is used for decorative elements; secondary text uses darker or
-lighter neutrals for readability.
+The theme uses selected [Catppuccin Latte and Mocha colors](https://catppuccin.com/palette/).
+Blocks use pale tints in light mode and deeper tints in dark mode. Body text and
+ordinary equations stay neutral. Blue and teal block titles are darkened in
+light mode for readable contrast; the accent hues remain recognizable.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Canvas | `#FFFFFF` | `#20252B` |
-| Body | `#24201E` | `#EEEAE4` |
-| Headings | `#263B50` | `#EEEAE4` |
-| Readable accent | MIT red `#750014` | Soft rose `#E4A0AA` |
-| Secondary text | `#59636C` | `#B6BDC4` |
-| Neutral block | `#F2EEE8` | `#2B323A` |
-| Highlight block | `#F5E7E8` | `#39292F` |
-| Decorative gray | MIT silver gray `#8B959E` | MIT silver gray `#8B959E` |
+| Canvas | White `#FFFFFF` | Mocha base `#1E1E2E` |
+| Body | Latte text `#4C4F69` | Mocha text `#CDD6F4` |
+| Headings / progress | Mauve `#8839EF` | Mauve `#CBA6F7` |
+| Theory block accent | Blue `#1E66F5` | Blue `#89B4FA` |
+| Example block accent | Teal `#179299` | Teal `#94E2D5` |
+| Emphasis | Red `#D20F39` | Red `#F38BA8` |
+| Secondary text | `#5C5F77` | `#BAC2DE` |
+| Additional accents | Green `#40A02B`, peach `#FE640B` | Green `#A6E3A1`, peach `#FAB387` |
 
-MIT red remains in the opening and section-slide rules in dark mode. Rose
-carries readable emphasis against dark surfaces. Saffron and bright coral
-are no longer part of the visual palette.
+The opening and section slides combine a short MIT-red rule with mauve and teal
+rules. MIT red (`#750014`) and silver gray (`#8B959E`) remain available as named
+colors, following the [MIT Brand Guide](https://brand.mit.edu/color/).
+The light canvas stays white so white-background figures blend naturally;
+dark-mode figures retain their deliberate white panel.
+
+The illustrative plot uses blue, orange, and teal from
+[Paul Tol's Vibrant scheme](https://sronpersonalpages.nl/~pault/#sec:qualitative),
+with different markers and line styles. These plot colors are separate from
+the slide palette and are preserved in both modes. The theme never recolors
+imported figures.
 
 ## Build the examples
 
-Install a TeX distribution with Beamer, `fontspec`, `tcolorbox`,
+Install a TeX distribution with Beamer, `fontspec`, `lmodern`, `tcolorbox`,
 TikZ, `etoolbox`, and `latexmk`. Then run:
 
 ```sh
@@ -148,7 +163,8 @@ are ignored.
 GitHub Actions builds both examples and the 4:3 compatibility sample with
 LuaLaTeX and XeLaTeX, and rejects overflowing boxes or missing characters.
 The sample covers long titles, optional dividers, overlays, fragile code,
-legacy boxes, figures nested in blocks, plain slides, and appendix numbering.
+legacy boxes, figures nested in blocks, mathematical alphabets and symbols,
+plain slides, and appendix numbering.
 To run it locally, choose an engine and use:
 
 ```sh
