@@ -1,125 +1,146 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeleanmit}[2026/07/07 v0.1 Lean MIT-style Beamer theme]
+\ProvidesPackage{beamerthemeleanmit}[2026/11/05 v0.3 Editorial navy-coral Beamer theme]
 
-% Compile with LuaLaTeX or XeLaTeX.
-
-% ---------- Fonts ----------
+% Compile with LuaLaTeX or XeLaTeX.  Cormorant is preferred; the fallback
+% makes the theme portable on a standard TeX installation.
 \RequirePackage{fontspec}
-\setmainfont{Cormorant Garamond}[
-	UprightFont    = *-Regular,
-	BoldFont       = *-Bold,
-	ItalicFont     = *-Italic,
-	BoldItalicFont = *-BoldItalic,
-	Ligatures      = TeX
-]
+\IfFontExistsTF{Cormorant Garamond}{
+	\setmainfont{Cormorant Garamond}[
+		UprightFont = *-Regular,
+		BoldFont = *-Bold,
+		ItalicFont = *-Italic,
+		BoldItalicFont = *-BoldItalic,
+		Ligatures = TeX
+	]
+}{
+	\setmainfont{Latin Modern Roman}[Ligatures=TeX]
+}
 
-% ---------- Text alignment ----------
 \RequirePackage{ragged2e}
 \justifying
-
-% ---------- Colored boxes ----------
 \RequirePackage{tcolorbox}
-
-\newtcolorbox{alertbox}[1][]{
-	colback=red!5!white,
-	colframe=red!75!black,
-	boxrule=0.5mm,
-	#1
-}
-
-\newtcolorbox{highlightbox}[1][]{
-	colback=blue!5!white,
-	colframe=blue!75!black,
-	boxrule=0.5mm,
-	#1
-}
-
-\newtcolorbox{examplebox}[1][]{
-	colback=green!5!white,
-	colframe=green!75!black,
-	boxrule=0.5mm,
-	#1
-}
-
-% ---------- TikZ footline ----------
+\tcbuselibrary{skins}
 \RequirePackage{tikz}
-\usetikzlibrary{calc}
+
+% Editorial palette: warm paper, authoritative ink, and energetic accents.
+\definecolor{white}{HTML}{FFFFFF}
+\definecolor{espresso}{HTML}{24201E}
+\definecolor{inknavy}{HTML}{1F3855}
+\definecolor{coral}{HTML}{E05A47}
+\definecolor{saffron}{HTML}{E6A23C}
+\definecolor{slate}{HTML}{6E7780}
+\definecolor{blush}{HTML}{F8E3D8}
+\definecolor{linen}{HTML}{E9E1D8}
+
+% Backward-compatible aliases for documents already using the original theme.
+\colorlet{mitred}{coral}
+\colorlet{mitmaroon}{inknavy}
+\colorlet{mitgrey}{slate}
+
+% Quiet callout boxes: no heavy frames, only a slim left accent.
+\newtcolorbox{alertbox}[1][] {
+	colback=blush,
+	colframe=coral,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{coral},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
+\newtcolorbox{highlightbox}[1][] {
+	colback=inknavy!6!white,
+	colframe=inknavy!55!linen,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{inknavy!65!linen},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
+\newtcolorbox{examplebox}[1][] {
+	colback=saffron!12!white,
+	colframe=saffron,
+	boxrule=0pt,
+	borderline west={1.2pt}{0pt}{saffron!85!espresso},
+	arc=0pt,
+	left=7pt,right=7pt,top=6pt,bottom=6pt,
+	#1
+}
 
 \beamertemplatenavigationsymbolsempty
 
-% ---------- Progress bar footline ----------
-\setbeamertemplate{footline}{
-	\begin{tikzpicture}[remember picture, overlay]
-
-		\pgfmathsetlengthmacro{\progresswidth}{
-			\paperwidth * \insertframenumber / \inserttotalframenumber
-		}
-
-		% Background bar
-		\fill[mitgrey!20]
-		(current page.south west)
-		rectangle
-		([yshift=2pt]current page.south east);
-
-		% Filled portion
-		\fill[mitred]
-		(current page.south west)
-		rectangle
-		([xshift=\progresswidth,yshift=2pt]current page.south west);
-
-		% Frame number
-		\node[
-			draw=mitmaroon,
-			circle,
-			inner sep=2pt,
-			minimum size=0.25cm,
-			anchor=south east
-		]
-		at ([xshift=-0.3cm,yshift=0.25cm]current page.south east)
-		{\insertframenumber};
-
-	\end{tikzpicture}
+% Section dividers deliberately use plain, unnumbered frames: transitions are
+% unmistakable without distorting the progress bar or the slide count.
+\newcommand{\leanmitsectiondivider}{%
+	\begin{frame}[plain,noframenumbering]
+		\vspace*{0.18\paperheight}
+		\begin{tikzpicture}[baseline]
+			\fill[coral] (0,0) rectangle (0.13,1.55);
+			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=coral]
+			at (0.34,1.28) {SECTION \insertsectionnumber};
+			\node[anchor=west,text width=0.78\textwidth,
+				font=\fontsize{25}{30}\selectfont\rmfamily\bfseries,
+				text=inknavy] at (0.34,0.58) {\insertsectionhead};
+		\end{tikzpicture}
+		\vfill
+	\end{frame}%
 }
 
-% ---------- List labels ----------
-% \RequirePackage[shortlabels]{enumitem}
-%
-% \setlist[itemize,1]{label=$\bullet$}
-% \setlist[itemize,2]{label=$\textbullet$}
-% \setlist[itemize,3]{label=$\rightarrow$}
-% ---------- List labels ----------
-\setbeamertemplate{itemize item}{\color{mitred}$\bullet$}
-\setbeamertemplate{itemize subitem}{\color{mitmaroon}$\textbullet$}
-\setbeamertemplate{itemize subsubitem}{\color{mitgrey}$\rightarrow$}
+\newcommand{\leanmitsubsectiondivider}{%
+	\begin{frame}[plain,noframenumbering]
+		\vspace*{0.23\paperheight}
+		{\color{slate}\scriptsize\sffamily\bfseries\insertsectionhead\par}
+		\vspace{0.45cm}
+		\begin{tikzpicture}[baseline]
+			\fill[saffron] (0,0) rectangle (0.10,1.15);
+			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=saffron!80!espresso]
+			at (0.30,0.93) {SUBSECTION \insertsectionnumber.\insertsubsectionnumber};
+			\node[anchor=west,text width=0.78\textwidth,
+				font=\fontsize{21}{26}\selectfont\rmfamily\bfseries,
+				text=inknavy] at (0.30,0.38) {\insertsubsectionhead};
+		\end{tikzpicture}
+		\vfill
+	\end{frame}%
+}
 
-% ---------- MIT-inspired color palette ----------
-\definecolor{mitmaroon}{HTML}{750013}
-\definecolor{mitred}{HTML}{FF1323}
-\definecolor{mitgrey}{HTML}{8B959E}
+\AtBeginSection[]{\leanmitsectiondivider}
+\AtBeginSubsection[]{\leanmitsubsectiondivider}
 
-% ---------- Beamer colors ----------
-\setbeamercolor{normal text}{fg=black,bg=white}
-\setbeamercolor{structure}{fg=mitmaroon}
+% A deliberately quiet progress bar; the page number is unframed.
+\setbeamertemplate{footline}{%
+	\begin{tikzpicture}[remember picture,overlay]
+		\pgfmathsetlengthmacro{\progresswidth}{%
+			\paperwidth * \insertframenumber / \inserttotalframenumber}
+		\fill[linen] (current page.south west)
+		rectangle ([yshift=1.25pt]current page.south east);
+		\fill[coral] (current page.south west)
+		rectangle ([xshift=\progresswidth,yshift=1.25pt]current page.south west);
+		\node[font=\scriptsize\color{slate},anchor=south east]
+		at ([xshift=-0.35cm,yshift=0.22cm]current page.south east)
+		{\insertframenumber};
+	\end{tikzpicture}%
+}
 
-\setbeamercolor{title}{fg=mitred}
-\setbeamercolor{subtitle}{fg=mitgrey}
-\setbeamercolor{author}{fg=mitgrey}
-\setbeamercolor{date}{fg=mitgrey}
-\setbeamercolor{frametitle}{fg=mitmaroon,bg=white}
+\setbeamertemplate{itemize item}{\color{coral}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{inknavy}$\textbullet$}
+\setbeamertemplate{itemize subsubitem}{\color{saffron!85!espresso}$\rightarrow$}
 
-\setbeamercolor{block title}{fg=mitmaroon,bg=white}
-\setbeamercolor{block body}{fg=black,bg=mitgrey!10!white}
-
-\setbeamercolor{block title alerted}{fg=mitred,bg=white}
-\setbeamercolor{block body alerted}{fg=black,bg=mitred!8!white}
-
-\setbeamercolor{block title example}{fg=green!50!black,bg=white}
-\setbeamercolor{block body example}{fg=black,bg=green!8!white}
-
-\setbeamercolor{itemize item}{fg=mitred}
-\setbeamercolor{itemize subitem}{fg=mitmaroon}
-\setbeamercolor{itemize subsubitem}{fg=mitgrey}
-\setbeamercolor{alerted text}{fg=mitred}
+\setbeamercolor{normal text}{fg=espresso,bg=white}
+\setbeamercolor{structure}{fg=inknavy}
+\setbeamercolor{title}{fg=inknavy}
+\setbeamercolor{subtitle}{fg=slate}
+\setbeamercolor{author}{fg=slate}
+\setbeamercolor{institute}{fg=slate}
+\setbeamercolor{date}{fg=slate}
+\setbeamercolor{frametitle}{fg=inknavy,bg=white}
+\setbeamercolor{block title}{fg=inknavy,bg=white}
+\setbeamercolor{block body}{fg=espresso,bg=inknavy!6!white}
+\setbeamercolor{block title alerted}{fg=coral,bg=white}
+\setbeamercolor{block body alerted}{fg=espresso,bg=blush}
+\setbeamercolor{block title example}{fg=saffron!75!espresso,bg=white}
+\setbeamercolor{block body example}{fg=espresso,bg=saffron!12!white}
+\setbeamercolor{itemize item}{fg=coral}
+\setbeamercolor{itemize subitem}{fg=inknavy}
+\setbeamercolor{itemize subsubitem}{fg=saffron!85!espresso}
+\setbeamercolor{alerted text}{fg=coral}
 
 \endinput
-
