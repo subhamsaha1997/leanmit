@@ -1,0 +1,49 @@
+% Exercise layouts that are easy to break when changing a Beamer theme.
+\documentclass[11pt]{beamer}
+\ifdefined\DarkTest
+  \usetheme[dark,subsections=true]{leanmit}
+\else
+  \usetheme[progress=false,sections=false,subsections=true,fonts=false]{leanmit}
+\fi
+\title{A longer title that wraps across multiple lines on a narrower slide}
+\subtitle{Four-by-three compatibility}
+\author{A. Researcher \and B. Researcher}
+\institute{First institution \and Second institution}
+\date{}
+\begin{document}
+\maketitle
+\section{A long section heading that should wrap without overlapping its label}
+\subsection{A similarly long subsection heading that also needs room to wrap}
+\begin{frame}{Lists and overlays}
+  \begin{itemize}[<+->]
+    \item First point.
+    \item Second point.
+      \begin{itemize}
+        \item Nested point.
+      \end{itemize}
+  \end{itemize}
+  \begin{block}<3->{A revealed block}Visible on the final overlay.\end{block}
+\end{frame}
+\begin{frame}[fragile]{Code and legacy boxes}
+\begin{verbatim}
+for item in observations:
+    update(item)
+\end{verbatim}
+\begin{highlightbox}Existing highlight box.\end{highlightbox}
+\begin{alertbox}Existing alert box.\end{alertbox}
+\begin{examplebox}Existing example box.\end{examplebox}
+\end{frame}
+\begin{frame}{A figure inside a tinted block}
+  \begin{block}{The original figure stays readable}
+    \begin{figure}
+      \includegraphics[width=.65\linewidth]{examples/results.pdf}
+      \caption{White panel, even inside a block.}
+    \end{figure}
+  \end{block}
+\end{frame}
+\begin{frame}[plain,noframenumbering,c]
+  A plain frame has no footer.
+\end{frame}
+\appendix
+\begin{frame}{Backup material}Appendix numbering starts at one.\end{frame}
+\end{document}

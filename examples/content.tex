@@ -1,0 +1,159 @@
+% Shared content makes the light and dark previews directly comparable.
+\usepackage{amsmath}
+\usepackage{booktabs}
+\title{Clarity in research}
+\subtitle{A warm, understated theme for scientific presentations}
+\author{Subham Saha}
+\institute{Massachusetts Institute of Technology}
+\date{Lean MIT \enspace / \enspace Light and dark editions}
+\begin{document}
+\maketitle
+
+\begin{frame}{A clear idea, thoughtfully presented}
+  \framesubtitle{MIT red, muted navy, and warm neutrals}
+  Good research slides make the argument easy to follow.
+  \medskip
+  \begin{itemize}
+    \item Give the main claim a clear visual hierarchy.
+    \item Keep equations, figures, and supporting text readable.
+    \item Use \alert{emphasis deliberately}, with room for the content to breathe.
+  \end{itemize}
+  \begin{block}{One consistent visual language}
+    Ordinary Beamer commands handle titles, lists, blocks, and figures.
+    The theme takes care of their appearance.
+  \end{block}
+\end{frame}
+
+\section{A simple framework}
+\begin{frame}{Three principles}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.31\textwidth}
+      \begin{block}{01\quad Clarity}
+        Make the central claim visible before adding detail.
+      \end{block}
+      \small Prefer a short explanation and one useful example.
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \begin{block}{02\quad Structure}
+        Align headings, text, and supporting evidence.
+      \end{block}
+      \small Use spacing to show which ideas belong together.
+    \end{column}
+    \begin{column}{.31\textwidth}
+      \begin{alertblock}{03\quad Emphasis}
+        Reserve the accent color for what matters most.
+      \end{alertblock}
+      \small Let color reinforce the argument without competing with it.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsection{Model and assumptions}
+\begin{frame}{A model with explicit assumptions}
+  Suppose observations satisfy $y_i=f(x_i;\theta)+\varepsilon_i$.
+  Estimate the parameters by minimizing
+  \[
+    \widehat\theta=\arg\min_{\theta\in\Theta}
+      \left\{\frac{1}{n}\sum_{i=1}^{n}\bigl(y_i-f(x_i;\theta)\bigr)^2
+      +\lambda\lVert\theta\rVert_2^2\right\}.
+  \]
+  \begin{block}{Assumptions}
+    The observations are independent, the noise has zero mean,
+    and the parameter set $\Theta$ is compact.
+  \end{block}
+  \begin{alertblock}{The modeling decision}
+    The structure of $f$ determines what the model can explain.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{A theorem and its interpretation}
+  \begin{theorem}[Existence of a minimizer]
+    If $\Theta\subset\mathbb R^d$ is nonempty and compact and
+    $L:\Theta\to\mathbb R$ is continuous, then there exists
+    $\theta^\star\in\Theta$ such that
+    $L(\theta^\star)=\min_{\theta\in\Theta}L(\theta)$.
+  \end{theorem}
+  \begin{proof}
+    Apply the extreme value theorem to $L$ on $\Theta$.
+  \end{proof}
+  \begin{exampleblock}{Interpretation}
+    These assumptions guarantee existence. They do not guarantee
+    uniqueness or an efficient algorithm.
+  \end{exampleblock}
+\end{frame}
+
+\section{Evidence and interpretation}
+\begin{frame}{Existing white-background figures remain readable}
+  \framesubtitle{The same PDF is included in both viewing modes}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.62\textwidth}
+      \begin{figure}
+        \includegraphics[width=\linewidth]{examples/results.pdf}
+        \caption{Illustrative data; lower error is better.}
+      \end{figure}
+    \end{column}
+    \begin{column}{.33\textwidth}
+      \begin{alertblock}{A visible comparison}
+        The proposed model improves steadily with more observations.
+      \end{alertblock}
+      \small Figures use a white surface with consistent padding.
+      Their labels and colors are preserved.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Results should support a specific claim}
+  \framesubtitle{An illustrative comparison}
+  \begin{center}
+    \begin{tabular}{lrr}
+      \toprule
+      Method & Accuracy & Parameters \\
+      \midrule
+      Baseline & 82.1\% & 1.2M \\
+      \textbf{Proposed} & \textbf{84.7\%} & \textbf{48K} \\
+      Oracle & 87.3\% & 8.4M \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \medskip
+  \begin{alertblock}{A useful tradeoff}
+    An improvement of 2.6 percentage points with 25 times fewer parameters.
+  \end{alertblock}
+  \small Report uncertainty, experimental conditions, and limitations
+  alongside any real result.
+\end{frame}
+
+\begin{frame}{A longer heading that can wrap naturally while keeping the content aligned}
+  \framesubtitle{Headings and body text share a common left edge}
+  \begin{enumerate}
+    \item State the claim and the assumptions behind it.
+    \item Show the evidence at a readable size.
+    \item Explain what the audience should conclude.
+  \end{enumerate}
+  \begin{block}{References and supporting detail}
+    Keep citations close to the claim they support. Standard footnotes
+    remain available.\footnote{This deck uses synthetic examples to demonstrate the theme.}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Three things to take away}
+  \begin{enumerate}
+    \item \textbf{A coherent palette.} MIT red, navy, and warm neutrals.
+    \item \textbf{Two considered modes.} Light and dark share one layout.
+    \item \textbf{Ordinary Beamer.} No custom content commands to learn.
+  \end{enumerate}
+  \begin{alertblock}{Discussion}
+    What should the audience remember after the talk?
+  \end{alertblock}
+\end{frame}
+
+\appendix
+\begin{frame}{Supporting material}
+  Appendix slides have their own numbering and do not extend the main
+  talk's progress bar.
+  \begin{block}{An additional detail}
+    The presentation uses standard \texttt{\textbackslash appendix}
+    to distinguish the main argument from backup material.
+  \end{block}
+\end{frame}
+\end{document}

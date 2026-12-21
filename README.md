@@ -1,222 +1,157 @@
-# Lean MIT Beamer Theme
+# Lean MIT
 
-A minimal MIT-inspired Beamer theme for creating clean, academic presentations with LuaLaTeX.
+A Beamer theme for research talks, with warm light and charcoal dark editions.
+MIT red and silver gray sit alongside muted navy, linen, and blush. The layout
+uses a display serif for opening and section slides and a readable sans serif
+for content. It is MIT-inspired, not an official MIT template.
 
-The theme uses **Cormorant Garamond** as its primary font and provides a restrained MIT-inspired color palette, custom list styling, colored content boxes, and a minimal page-number footline.
+| Light | Dark |
+| --- | --- |
+| ![Light preview](previews/light.png) | ![Dark preview](previews/dark.png) |
 
-## Requirements
+Review the complete [light example](example.pdf) and [dark example](example-dark.pdf).
+Both use the same content, including equations, a theorem, a plot, a table,
+a wrapping heading, and backup material.
 
-You will need:
+## Use it
 
-- A working LaTeX installation with **LuaLaTeX**
-- `latexmk`
-- The following LaTeX packages:
-  - `beamer`
-  - `fontspec`
-  - `ragged2e`
-  - `tcolorbox`
-  - `tikz`
-  - `enumitem` (if used elsewhere in the project)
-- **Cormorant Garamond** installed on your system
-
-The theme is intended to be compiled with **LuaLaTeX** or XeLaTeX.
-
-## Project structure
-
-```text
-.
-├── Makefile
-├── example.tex
-└── beamerthemeleanmit.sty
-```
-
-The exact project structure may contain additional files depending on how the theme is developed.
-
-## Building the example
-
-The `Makefile` provides a default build target:
-
-```shell
-make
-```
-
-This runs:
-
-```shell
-latexmk -pdflua -use-make example.tex
-```
-
-- The `-pdflua` option tells `latexmk` to compile the document using LuaLaTeX.
-- The `-use-make` option allows `latexmk` to use `Makefile` rules when resolving dependencies.
-
-After compilation, the `Makefile` runs `latexmk -c`, which removes auxiliary LaTeX files while leaving the generated PDF.
-
-### Cleaning the project
-
-To remove generated auxiliary files:
-
-```shell
-make clean
-```
-
-This executes:
-
-```shell
-latexmk -c
-```
-
-The generated PDF is preserved by this command.
-
-## Editor Configuration (TeXShop, VS Code, etc.)
-
-Because this theme relies on system fonts via `fontspec`, it **must** be compiled with LuaLaTeX or XeLaTeX. You will need to configure your editor to use `lualatex` instead of the default `pdflatex`.
-
-### Universal Method (Magic Comments)
-The easiest way to tell almost any modern LaTeX editor (TeXShop, TeXworks, LaTeX Workshop) to use LuaLaTeX is to add this "magic comment" to the very first line of your main `.tex` file:
-
-```latex
-% !TEX TS-program = lualatex
-```
-
-### TeXShop (macOS)
-- **Option 1:** Add the magic comment above to your file.
-- **Option 2:** Use the dropdown menu at the top of your document window and select **LuaLaTeX**.
-- **Option 3:** To set it globally, go to **TeXShop > Preferences > Typesetting**, and under the **Default Command** section, select **LuaTeX**.
-
-### VS Code (LaTeX Workshop)
-If you prefer not to use the magic comment, you can set LuaLaTeX as your default recipe in your VS Code `settings.json`:
-
-```json
-"latex-workshop.latex.recipes": [
-  {
-    "name": "latexmk (lualatex)",
-    "tools": ["lualatexmk"]
-  }
-],
-"latex-workshop.latex.tools": [
-  {
-    "name": "lualatexmk",
-    "command": "latexmk",
-    "args": [
-      "-synctex=1",
-      "-interaction=nonstopmode",
-      "-file-line-error",
-      "-lualatex",
-      "-outdir=%OUTDIR%",
-      "%DOC%"
-    ]
-  }
-]
-```
-
-## Theme features
-
-The `leanmit` theme provides:
-
-### Typography
-
-The theme uses Cormorant Garamond:
-
-```latex
-\setmainfont{Cormorant Garamond}
-```
-
-LuaLaTeX or XeLaTeX is therefore required to load system fonts.
-
-### Color palette
-
-The theme defines three primary colors:
-
-| Color       | Hex       | Purpose                  |
-| :---        | :---      | :---                     |
-| `mitmaroon` | `#750013` | Primary structural color |
-| `mitred`    | `#FF1323` | Accent color             |
-| `mitgrey`   | `#8B959E` | Secondary text           |
-
-### Colored boxes
-
-Three custom `tcolorbox` environments are available:
-
-```latex
-\begin{alertbox}
-Important information.
-\end{alertbox}
-
-\begin{highlightbox}
-Highlighted information.
-\end{highlightbox}
-
-\begin{examplebox}
-An example or positive result.
-\end{examplebox}
-```
-
-### Minimal footline
-
-Navigation symbols are disabled, and the current frame number is displayed in a small circle in the upper-right corner of each slide.
-
-### Lists
-
-The theme provides custom colors and symbols for nested `itemize` lists.
-
-## Example
-
-A minimal presentation using the theme looks like:
+Place `beamerthemeleanmit.sty` beside your presentation and compile with
+**LuaLaTeX or XeLaTeX**. No custom content commands are needed.
 
 ```latex
 \documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{leanmit} % use \usetheme[dark]{leanmit} for dark mode
 
-\usetheme{leanmit}
-
-\title{My Presentation}
-\subtitle{A Lean MIT-style Beamer Theme}
+\title{A clear research question}
+\subtitle{Evidence, assumptions, and interpretation}
 \author{Your Name}
-\date{\today}
+\institute{Your Institution}
+\date{Your Event}
 
 \begin{document}
-
-\begin{frame}
-    \titlepage
+\maketitle
+\section{Motivation}
+\begin{frame}{The central idea}
+  \begin{itemize}
+    \item State the claim clearly.
+    \item Use \alert{emphasis} deliberately.
+  \end{itemize}
+  \begin{block}{Evidence}
+    Explain what supports the claim.
+  \end{block}
 \end{frame}
-
-\begin{frame}{An Example}
-
-    \begin{itemize}
-        \item First point
-        \item Second point
-        \item Third point
-    \end{itemize}
-
-    \begin{highlightbox}
-        This is a highlighted result.
-    \end{highlightbox}
-
-\end{frame}
-
 \end{document}
 ```
 
-## Development
+`\maketitle` creates a plain, unnumbered title slide. If using `\titlepage`
+inside your own frame, use `\begin{frame}[plain,noframenumbering,c]`.
+Section slides are automatic and unnumbered; subsection slides are off by
+default. Standard `[c]` frames can override the default top alignment.
+The progress bar measures main-talk frames, not overlays or section dividers.
+After `\appendix`, the footer shows “Backup” and a separate slide number;
+backup frames do not extend the main progress bar. Compile twice to resolve totals.
 
-To modify the theme, edit:
+## Figures
 
-```text
-beamerthemeleanmit.sty
+Use the standard `figure` environment and `\includegraphics`:
+
+```latex
+\begin{figure}
+  \includegraphics[width=\linewidth]{my-plot.pdf}
+  \caption{A concise explanation of the result.}
+\end{figure}
 ```
 
-Then rebuild the example with:
+Figures and captions sit on a white panel with consistent padding in **both**
+modes. This blends into the light canvas and gives existing plots a deliberate,
+readable surface in dark mode, including figures inside tinted blocks. Use
+`\linewidth` to fit the available panel width. Image pixels, transparency,
+embedded labels, and graphics options are not modified. Off-white backgrounds
+and borders embedded in an image will remain visible.
 
-```shell
-make
+Inline images outside `figure` are untouched. For graphics already prepared
+for the selected slide background, disable panels with `figurepanels=false`.
+Transparent plots must have appropriate label and axis colors for their background.
+
+## Optional theme settings
+
+The defaults are sufficient for a complete talk. Options can be combined:
+
+```latex
+\usetheme[dark,progress=false,sections=false]{leanmit}
 ```
 
-For a clean rebuild:
+| Option | Default | Effect |
+| --- | --- | --- |
+| `dark` / `light` | `light` | Select the palette |
+| `progress=false` | `true` | Hide the progress bar; retain slide numbers |
+| `sections=false` | `true` | Disable automatic section slides |
+| `subsections=true` | `false` | Enable automatic subsection slides |
+| `figurepanels=false` | `true` | Leave standard figure backgrounds unchanged |
+| `fonts=false` | `true` | Keep the document's font choices |
 
-```shell
-make clean
-make
+Font selection uses Cormorant Garamond when installed, with TeX Gyre Pagella
+or Latin Modern Roman as fallbacks. Body text uses TeX Gyre Heros, Nimbus Sans,
+or Latin Modern Sans, in that order. No proprietary font is required.
+Mathematics retains Beamer's standard math setup.
+
+Native `block`, `alertblock`, `exampleblock`, and theorem environments share
+consistent spacing and padding. The old `alertbox`, `highlightbox`, and
+`examplebox` environments remain available for existing documents, but are
+not required. Legacy color names remain defined; `mitred` and `mitmaroon`
+now mean actual MIT red, rather than the old coral/navy aliases. For readable
+emphasis in either mode, prefer `\alert` over a hard-coded color.
+
+## Palette
+
+MIT core colors follow the [MIT Brand Guide](https://brand.mit.edu/color/).
+Silver gray is used for decorative elements; secondary text uses darker or
+lighter neutrals for readability.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Canvas | `#FFFFFF` | `#20252B` |
+| Body | `#24201E` | `#EEEAE4` |
+| Headings | `#263B50` | `#EEEAE4` |
+| Readable accent | MIT red `#750014` | Soft rose `#E4A0AA` |
+| Secondary text | `#59636C` | `#B6BDC4` |
+| Neutral block | `#F2EEE8` | `#2B323A` |
+| Highlight block | `#F5E7E8` | `#39292F` |
+| Decorative gray | MIT silver gray `#8B959E` | MIT silver gray `#8B959E` |
+
+MIT red remains in the opening and section-slide rules in dark mode. Rose
+carries readable emphasis against dark surfaces. Saffron and bright coral
+are no longer part of the visual palette.
+
+## Build the examples
+
+Install a TeX distribution with Beamer, `fontspec`, `tcolorbox`,
+TikZ, `etoolbox`, and `latexmk`. Then run:
+
+```sh
+make             # builds example.pdf and example-dark.pdf
+make clean       # removes auxiliary files, preserves PDFs
 ```
 
-## Notes
+The example uses widescreen 16:9 at 11 pt. The theme also supports 4:3;
+content may need reflowing to fit the narrower canvas. Keep body text readable
+instead of shrinking an entire slide.
 
-The theme is intentionally lightweight and does not attempt to reproduce the official MIT Beamer branding. It is an MIT-inspired academic presentation theme focused on simplicity, typography, and restrained visual elements.
+The plot in `examples/results.pdf` uses synthetic data and is included for
+reproducibility; its source is `examples/results.py` (requires Matplotlib).
+`examples/content.tex` is shared by both example entry points. The checked-in
+PDFs and preview images are intentional review artifacts; auxiliary files
+are ignored.
+
+## Compatibility checks
+
+GitHub Actions builds both examples and the 4:3 compatibility sample with
+LuaLaTeX and XeLaTeX, and rejects overflowing boxes or missing characters.
+The sample covers long titles, optional dividers, overlays, fragile code,
+legacy boxes, figures nested in blocks, plain slides, and appendix numbering.
+To run it locally, choose an engine and use:
+
+```sh
+latexmk -lualatex -halt-on-error -jobname=smoke-light tests/smoke.tex
+latexmk -lualatex -halt-on-error -jobname=smoke-dark -usepretex='\def\DarkTest{1}' tests/smoke.tex
+```

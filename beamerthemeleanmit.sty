@@ -1,146 +1,262 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeleanmit}[2026/11/05 v0.3 Editorial navy-coral Beamer theme]
+\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.0 Warm MIT light and dark theme]
 
-% Compile with LuaLaTeX or XeLaTeX.  Cormorant is preferred; the fallback
-% makes the theme portable on a standard TeX installation.
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{beamerthemeleanmit}{LuaLaTeX or XeLaTeX is required}
+    {Select LuaLaTeX or XeLaTeX in your editor.}
+  \expandafter\endinput
+\fi
 \RequirePackage{fontspec}
-\IfFontExistsTF{Cormorant Garamond}{
-	\setmainfont{Cormorant Garamond}[
-		UprightFont = *-Regular,
-		BoldFont = *-Bold,
-		ItalicFont = *-Italic,
-		BoldItalicFont = *-BoldItalic,
-		Ligatures = TeX
-	]
-}{
-	\setmainfont{Latin Modern Roman}[Ligatures=TeX]
-}
-
-\RequirePackage{ragged2e}
-\justifying
 \RequirePackage{tcolorbox}
 \tcbuselibrary{skins}
 \RequirePackage{tikz}
+\RequirePackage{etoolbox}
 
-% Editorial palette: warm paper, authoritative ink, and energetic accents.
-\definecolor{white}{HTML}{FFFFFF}
+\newif\ifleanmit@dark
+\newif\ifleanmit@progress \leanmit@progresstrue
+\newif\ifleanmit@sections \leanmit@sectionstrue
+\newif\ifleanmit@subsections
+\newif\ifleanmit@fonts \leanmit@fontstrue
+\newif\ifleanmit@figurepanels \leanmit@figurepanelstrue
+\DeclareOptionBeamer{dark}{\leanmit@darktrue}
+\DeclareOptionBeamer{light}{\leanmit@darkfalse}
+\DeclareOptionBeamer{progress}[true]{\csname leanmit@progress#1\endcsname}
+\DeclareOptionBeamer{sections}[true]{\csname leanmit@sections#1\endcsname}
+\DeclareOptionBeamer{subsections}[true]{\csname leanmit@subsections#1\endcsname}
+\DeclareOptionBeamer{fonts}[true]{\csname leanmit@fonts#1\endcsname}
+\DeclareOptionBeamer{figurepanels}[true]{\csname leanmit@figurepanels#1\endcsname}
+\ProcessOptionsBeamer
+
+% Display serif and readable sans serif; no proprietary fonts are required.
+\ifleanmit@fonts
+  \IfFontExistsTF{Cormorant Garamond}
+    {\setmainfont{Cormorant Garamond}[Ligatures=TeX]}
+    {\IfFontExistsTF{TeX Gyre Pagella}
+      {\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]}
+      {\setmainfont{Latin Modern Roman}[Ligatures=TeX]}}
+  \IfFontExistsTF{TeX Gyre Heros}
+    {\setsansfont{TeX Gyre Heros}[Ligatures=TeX]}
+    {\IfFontExistsTF{NimbusSans-Regular.otf}
+      {\setsansfont{NimbusSans-Regular.otf}[Ligatures=TeX,BoldFont=NimbusSans-Bold.otf,ItalicFont=NimbusSans-Italic.otf,BoldItalicFont=NimbusSans-BoldItalic.otf]}
+      {\setsansfont{Latin Modern Sans}[Ligatures=TeX]}}
+\fi
+
+% MIT core colors are fixed; semantic colors adapt to the viewing mode.
+\definecolor{mitred}{HTML}{750014}
+\definecolor{mitgrey}{HTML}{8B959E}
+\colorlet{mitmaroon}{mitred}
 \definecolor{espresso}{HTML}{24201E}
-\definecolor{inknavy}{HTML}{1F3855}
-\definecolor{coral}{HTML}{E05A47}
-\definecolor{saffron}{HTML}{E6A23C}
-\definecolor{slate}{HTML}{6E7780}
-\definecolor{blush}{HTML}{F8E3D8}
-\definecolor{linen}{HTML}{E9E1D8}
+\definecolor{inknavy}{HTML}{263B50}
+\definecolor{linen}{HTML}{F2EEE8}
+\definecolor{blush}{HTML}{F5E7E8}
+\definecolor{leanmit@rose}{HTML}{E4A0AA}
+\definecolor{leanmit@ivory}{HTML}{EEEAE4}
+\definecolor{leanmit@charcoal}{HTML}{20252B}
+\definecolor{leanmit@slate}{HTML}{2B323A}
+\definecolor{leanmit@burgundy}{HTML}{39292F}
+\definecolor{leanmit@mutedlight}{HTML}{59636C}
+\definecolor{leanmit@muteddark}{HTML}{B6BDC4}
+\colorlet{leanmit@background}{white}
+\colorlet{leanmit@text}{espresso}
+\colorlet{leanmit@heading}{inknavy}
+\colorlet{leanmit@accent}{mitred}
+\colorlet{leanmit@muted}{leanmit@mutedlight}
+\colorlet{leanmit@surface}{linen}
+\colorlet{leanmit@highlight}{blush}
+\colorlet{leanmit@rule}{mitgrey!35!white}
+\ifleanmit@dark
+  \colorlet{leanmit@background}{leanmit@charcoal}
+  \colorlet{leanmit@text}{leanmit@ivory}
+  \colorlet{leanmit@heading}{leanmit@ivory}
+  \colorlet{leanmit@accent}{leanmit@rose}
+  \colorlet{leanmit@muted}{leanmit@muteddark}
+  \colorlet{leanmit@surface}{leanmit@slate}
+  \colorlet{leanmit@highlight}{leanmit@burgundy}
+  \colorlet{leanmit@rule}{mitgrey!35!leanmit@charcoal}
+\fi
+% Legacy palette names remain available to existing presentations.
+\colorlet{coral}{leanmit@accent}
+\colorlet{slate}{leanmit@muted}
+\colorlet{saffron}{leanmit@accent}
 
-% Backward-compatible aliases for documents already using the original theme.
-\colorlet{mitred}{coral}
-\colorlet{mitmaroon}{inknavy}
-\colorlet{mitgrey}{slate}
+\setbeamercolor{normal text}{fg=leanmit@text,bg=leanmit@background}
+\setbeamercolor{background canvas}{bg=leanmit@background}
+\setbeamercolor{structure}{fg=leanmit@heading}
+\setbeamercolor{alerted text}{fg=leanmit@accent}
+\setbeamercolor{example text}{fg=leanmit@heading}
+\setbeamercolor{title}{fg=leanmit@heading}
+\setbeamercolor{subtitle}{fg=leanmit@muted}
+\setbeamercolor{frametitle}{fg=leanmit@heading,bg=leanmit@background}
+\setbeamercolor{framesubtitle}{fg=leanmit@muted}
+\setbeamercolor{author}{fg=leanmit@text}
+\setbeamercolor{institute}{fg=leanmit@muted}
+\setbeamercolor{date}{fg=leanmit@muted}
+\setbeamercolor{footline}{fg=leanmit@muted,bg=leanmit@background}
+\setbeamercolor{section in toc}{fg=leanmit@heading}
+\setbeamercolor{subsection in toc}{fg=leanmit@muted}
+\setbeamercolor{caption}{fg=leanmit@muted}
+\setbeamercolor{caption name}{fg=leanmit@heading}
+\setbeamercolor{bibliography entry author}{fg=leanmit@text}
+\setbeamercolor{bibliography entry title}{fg=leanmit@heading}
+\setbeamercolor{bibliography entry location}{fg=leanmit@muted}
+\setbeamercolor{bibliography entry note}{fg=leanmit@muted}
+\setbeamercolor{block title}{fg=leanmit@heading,bg=leanmit@surface}
+\setbeamercolor{block body}{fg=leanmit@text,bg=leanmit@surface}
+\setbeamercolor{block title alerted}{fg=leanmit@accent,bg=leanmit@highlight}
+\setbeamercolor{block body alerted}{fg=leanmit@text,bg=leanmit@highlight}
+\setbeamercolor{block title example}{fg=leanmit@heading,bg=leanmit@surface}
+\setbeamercolor{block body example}{fg=leanmit@text,bg=leanmit@surface}
 
-% Quiet callout boxes: no heavy frames, only a slim left accent.
-\newtcolorbox{alertbox}[1][] {
-	colback=blush,
-	colframe=coral,
-	boxrule=0pt,
-	borderline west={1.2pt}{0pt}{coral},
-	arc=0pt,
-	left=7pt,right=7pt,top=6pt,bottom=6pt,
-	#1
-}
-\newtcolorbox{highlightbox}[1][] {
-	colback=inknavy!6!white,
-	colframe=inknavy!55!linen,
-	boxrule=0pt,
-	borderline west={1.2pt}{0pt}{inknavy!65!linen},
-	arc=0pt,
-	left=7pt,right=7pt,top=6pt,bottom=6pt,
-	#1
-}
-\newtcolorbox{examplebox}[1][] {
-	colback=saffron!12!white,
-	colframe=saffron,
-	boxrule=0pt,
-	borderline west={1.2pt}{0pt}{saffron!85!espresso},
-	arc=0pt,
-	left=7pt,right=7pt,top=6pt,bottom=6pt,
-	#1
-}
-
+\setbeamerfont{title}{family=\rmfamily,series=\bfseries,size={\fontsize{28}{32}}}
+\setbeamerfont{subtitle}{family=\sffamily,series=\mdseries,size=\normalsize}
+\setbeamerfont{frametitle}{family=\sffamily,series=\bfseries,size={\fontsize{15}{18}}}
+\setbeamerfont{framesubtitle}{family=\sffamily,series=\mdseries,size=\small}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{footnote}{size=\footnotesize}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{section title}{family=\rmfamily,series=\bfseries,size={\fontsize{28}{32}}}
+\setbeamerfont{subsection title}{family=\rmfamily,series=\bfseries,size=\Large}
+\setbeamersize{text margin left=.065\paperwidth,text margin right=.065\paperwidth}
 \beamertemplatenavigationsymbolsempty
+\setbeamertemplate{headline}{}
+\setbeamertemplate{caption label separator}{\enspace}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{itemize item}{\small\raise.15ex\hbox{\textbullet}}
+\setbeamertemplate{itemize subitem}{\small\textendash}
+\setbeamertemplate{itemize subsubitem}{\tiny\textbullet}
+\setbeamercolor{itemize item}{fg=leanmit@accent}
+\setbeamercolor{itemize subitem}{fg=leanmit@muted}
+\setbeamercolor{itemize subsubitem}{fg=leanmit@muted}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertsubenumlabel.}
+% Standard frames start at a predictable vertical position. [c] still works.
+\beamer@centeredfalse
+\AtBeginEnvironment{frame}{\raggedright}
+\AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000}
+\addtobeamertemplate{itemize/enumerate body begin}{\setlength{\itemsep}{.4em}}{}
 
-% Section dividers deliberately use plain, unnumbered frames: transitions are
-% unmistakable without distorting the progress bar or the slide count.
+\setbeamertemplate{frametitle}{%
+  \vskip.035\paperheight
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}
+    \raggedright\usebeamerfont{frametitle}\insertframetitle\strut\par
+    \ifx\insertframesubtitle\@empty\else
+      \vskip.3em
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \insertframesubtitle\strut\par}
+    \fi
+  \end{beamercolorbox}
+  \vskip.025\paperheight
+}
+
+\setbeamertemplate{title page}{%
+  \vbox{}\vfill
+  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
+  \vskip1.2em
+  {\raggedright\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \ifx\insertsubtitle\@empty\else
+    \vskip.65em
+    {\raggedright\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+  \fi
+  \vskip1.8em
+  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+  \vskip.35em
+  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+  \vskip.8em
+  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \vfill
+}
+% The standard convenience command creates an unnumbered opening slide.
+\renewcommand{\maketitle}{%
+  \ifbeamer@inframe\titlepage\else
+    \begin{frame}[plain,noframenumbering,c]\titlepage\end{frame}
+  \fi}
+
+\setbeamertemplate{section page}{%
+  \vbox{}\vfill
+  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
+  \vskip1em
+  {\color{leanmit@muted}\small SECTION \insertsectionnumber\par}
+  \vskip.5em
+  {\raggedright\usebeamerfont{section title}\color{leanmit@heading}\insertsectionhead\par}
+  \vfill
+}
+\setbeamertemplate{subsection page}{%
+  \vbox{}\vfill
+  {\color{leanmit@muted}\small\insertsectionhead\par}
+  \vskip.7em
+  {\raggedright\usebeamerfont{subsection title}\color{leanmit@heading}\insertsubsectionhead\par}
+  \vfill
+}
 \newcommand{\leanmitsectiondivider}{%
-	\begin{frame}[plain,noframenumbering]
-		\vspace*{0.18\paperheight}
-		\begin{tikzpicture}[baseline]
-			\fill[coral] (0,0) rectangle (0.13,1.55);
-			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=coral]
-			at (0.34,1.28) {SECTION \insertsectionnumber};
-			\node[anchor=west,text width=0.78\textwidth,
-				font=\fontsize{25}{30}\selectfont\rmfamily\bfseries,
-				text=inknavy] at (0.34,0.58) {\insertsectionhead};
-		\end{tikzpicture}
-		\vfill
-	\end{frame}%
-}
-
+  \begin{frame}[plain,noframenumbering,c]\sectionpage\end{frame}}
 \newcommand{\leanmitsubsectiondivider}{%
-	\begin{frame}[plain,noframenumbering]
-		\vspace*{0.23\paperheight}
-		{\color{slate}\scriptsize\sffamily\bfseries\insertsectionhead\par}
-		\vspace{0.45cm}
-		\begin{tikzpicture}[baseline]
-			\fill[saffron] (0,0) rectangle (0.10,1.15);
-			\node[anchor=west,font=\scriptsize\sffamily\bfseries,text=saffron!80!espresso]
-			at (0.30,0.93) {SUBSECTION \insertsectionnumber.\insertsubsectionnumber};
-			\node[anchor=west,text width=0.78\textwidth,
-				font=\fontsize{21}{26}\selectfont\rmfamily\bfseries,
-				text=inknavy] at (0.30,0.38) {\insertsubsectionhead};
-		\end{tikzpicture}
-		\vfill
-	\end{frame}%
-}
+  \begin{frame}[plain,noframenumbering,c]\subsectionpage\end{frame}}
+\AtBeginSection[]{\ifleanmit@sections\leanmitsectiondivider\fi}
+\AtBeginSubsection[]{\ifleanmit@subsections\leanmitsubsectiondivider\fi}
 
-\AtBeginSection[]{\leanmitsectiondivider}
-\AtBeginSubsection[]{\leanmitsubsectiondivider}
-
-% A deliberately quiet progress bar; the page number is unframed.
+% Reserve space for the footer; progress is clamped on the first LaTeX pass.
+% Beamer's main-frame total excludes the appendix after the second pass.
 \setbeamertemplate{footline}{%
-	\begin{tikzpicture}[remember picture,overlay]
-		\pgfmathsetlengthmacro{\progresswidth}{%
-			\paperwidth * \insertframenumber / \inserttotalframenumber}
-		\fill[linen] (current page.south west)
-		rectangle ([yshift=1.25pt]current page.south east);
-		\fill[coral] (current page.south west)
-		rectangle ([xshift=\progresswidth,yshift=1.25pt]current page.south west);
-		\node[font=\scriptsize\color{slate},anchor=south east]
-		at ([xshift=-0.35cm,yshift=0.22cm]current page.south east)
-		{\insertframenumber};
-	\end{tikzpicture}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5ex,dp=1.7ex,
+      leftskip=.065\paperwidth,rightskip=.065\paperwidth]{footline}
+    \usebeamerfont{footline}
+    \ifbeamer@inappendix Backup\fi\hfill
+    \ifbeamer@inappendix\insertframenumberinappendix\else\insertframenumber\fi
+  \end{beamercolorbox}%
+  \ifleanmit@progress
+    \ifbeamer@inappendix\else
+      \begin{tikzpicture}[remember picture,overlay]
+        \pgfmathsetlengthmacro{\leanmit@progresswidth}{%
+          \paperwidth * min(1,max(0,\insertframenumber/max(1,\insertmainframenumber)))}
+        \fill[leanmit@rule] (current page.south west)
+          rectangle ([yshift=1.1pt]current page.south east);
+        \fill[leanmit@accent] (current page.south west)
+          rectangle ([xshift=\leanmit@progresswidth,yshift=1.1pt]current page.south west);
+      \end{tikzpicture}%
+    \fi
+  \fi
 }
 
-\setbeamertemplate{itemize item}{\color{coral}$\bullet$}
-\setbeamertemplate{itemize subitem}{\color{inknavy}$\textbullet$}
-\setbeamertemplate{itemize subsubitem}{\color{saffron!85!espresso}$\rightarrow$}
+% Native Beamer blocks and legacy boxes share one flat, padded treatment.
+\tcbset{leanmit box/.style={enhanced,frame hidden,boxrule=0pt,arc=0pt,outer arc=0pt,
+  left=9pt,right=9pt,top=7pt,bottom=7pt,boxsep=0pt,
+  before skip=.6em,after skip=.6em,fontupper=\normalsize,
+  coltext=leanmit@text,before upper={\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}}}
+\newcommand{\leanmit@blockbegin}[2]{%
+  \begin{tcolorbox}[leanmit box,colback=#1,borderline west={1.2pt}{0pt}{#2}]
+  {\usebeamerfont{block title}\color{#2}\insertblocktitle\par}\smallskip
+  \usebeamerfont{block body}}
+\setbeamertemplate{block begin}{\leanmit@blockbegin{leanmit@surface}{leanmit@heading}}
+\setbeamertemplate{block end}{\end{tcolorbox}}
+\setbeamertemplate{block alerted begin}{\leanmit@blockbegin{leanmit@highlight}{leanmit@accent}}
+\setbeamertemplate{block alerted end}{\end{tcolorbox}}
+\setbeamertemplate{block example begin}{\leanmit@blockbegin{leanmit@surface}{leanmit@muted}}
+\setbeamertemplate{block example end}{\end{tcolorbox}}
+\newtcolorbox{highlightbox}[1][]{leanmit box,colback=leanmit@surface,
+  borderline west={1.2pt}{0pt}{leanmit@heading},#1}
+\newtcolorbox{alertbox}[1][]{leanmit box,colback=leanmit@highlight,
+  borderline west={1.2pt}{0pt}{leanmit@accent},#1}
+\newtcolorbox{examplebox}[1][]{leanmit box,colback=leanmit@surface,
+  borderline west={1.2pt}{0pt}{leanmit@muted},#1}
 
-\setbeamercolor{normal text}{fg=espresso,bg=white}
-\setbeamercolor{structure}{fg=inknavy}
-\setbeamercolor{title}{fg=inknavy}
-\setbeamercolor{subtitle}{fg=slate}
-\setbeamercolor{author}{fg=slate}
-\setbeamercolor{institute}{fg=slate}
-\setbeamercolor{date}{fg=slate}
-\setbeamercolor{frametitle}{fg=inknavy,bg=white}
-\setbeamercolor{block title}{fg=inknavy,bg=white}
-\setbeamercolor{block body}{fg=espresso,bg=inknavy!6!white}
-\setbeamercolor{block title alerted}{fg=coral,bg=white}
-\setbeamercolor{block body alerted}{fg=espresso,bg=blush}
-\setbeamercolor{block title example}{fg=saffron!75!espresso,bg=white}
-\setbeamercolor{block body example}{fg=espresso,bg=saffron!12!white}
-\setbeamercolor{itemize item}{fg=coral}
-\setbeamercolor{itemize subitem}{fg=inknavy}
-\setbeamercolor{itemize subsubitem}{fg=saffron!85!espresso}
-\setbeamercolor{alerted text}{fg=coral}
-
+% Figures are white panels, including captions. Do not alter image bytes,
+% transparency, graphics options, or inline images outside a figure.
+\ifleanmit@figurepanels
+  \BeforeBeginEnvironment{figure}{%
+    \begin{tcolorbox}[leanmit box,colback=white,coltext=espresso,
+      before skip=.3em,after skip=.3em,top=5pt,bottom=5pt]
+    \setbeamercolor{caption}{fg=leanmit@mutedlight}
+    \setbeamercolor{caption name}{fg=inknavy}
+    \setbeamercolor{normal text}{fg=espresso,bg=white}
+    \setbeamercolor{structure}{fg=inknavy}
+    \color{espresso}}
+  \AfterEndEnvironment{figure}{\end{tcolorbox}}
+\fi
 \endinput
