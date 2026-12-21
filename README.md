@@ -1,9 +1,10 @@
 # Lean MIT
 
-A colorful Beamer theme for mathematical and scientific talks. Catppuccin
-Latte accents in light mode pair with Mocha accents on a deep dark background.
-Latin Modern provides consistent text and mathematics; a small MIT-red mark
-retains the institutional connection. This is not an official MIT template.
+A Beamer theme for mathematical and scientific talks. Deep navy headings,
+MIT burgundy, teal, and muted ochre give the slides a restrained academic
+palette. Latin Modern provides consistent text and mathematics. A charcoal
+dark edition uses softer blue, sage, and rose accents. This is not an official
+MIT template.
 
 | Light | Dark |
 | --- | --- |
@@ -110,33 +111,35 @@ emphasis in either mode, prefer `\alert` over a hard-coded color.
 
 ## Palette
 
-The theme uses selected [Catppuccin Latte and Mocha colors](https://catppuccin.com/palette/).
-Blocks use pale tints in light mode and deeper tints in dark mode. Body text and
-ordinary equations stay neutral. Blue and teal block titles are darkened in
-light mode for readable contrast; the accent hues remain recognizable.
+The palette concentrates color in headings, block accents, plots, and section
+slides. Body text and ordinary equations stay neutral. Theory blocks use pale
+blue, examples use pale sage, and emphasis blocks use warm cream with burgundy
+headings. Dark mode pairs charcoal with softer blue, sage, and rose accents.
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Canvas | White `#FFFFFF` | Mocha base `#1E1E2E` |
-| Body | Latte text `#4C4F69` | Mocha text `#CDD6F4` |
-| Headings / progress | Mauve `#8839EF` | Mauve `#CBA6F7` |
-| Theory block accent | Blue `#1E66F5` | Blue `#89B4FA` |
-| Example block accent | Teal `#179299` | Teal `#94E2D5` |
-| Emphasis | Red `#D20F39` | Red `#F38BA8` |
-| Secondary text | `#5C5F77` | `#BAC2DE` |
-| Additional accents | Green `#40A02B`, peach `#FE640B` | Green `#A6E3A1`, peach `#FAB387` |
+| Canvas | White `#FFFFFF` | Charcoal `#20252B` |
+| Body | Charcoal `#282828` | Warm ivory `#E8E6E0` |
+| Headings | Oxford navy `#20354D` | Soft blue `#B6C9DD` |
+| Theory block accent | Blue `#355C7D` | Blue `#A7BDD3` |
+| Example block accent | Deep teal `#276A65` | Sage `#A8C2B2` |
+| Emphasis / progress | MIT burgundy `#750014` | Rose `#D4A0A8` |
+| Secondary accent | Muted ochre `#A77B32` | Ochre `#C8AE78` |
+| Secondary text | `#59636C` | `#B6BDC4` |
+| Theory block fill | `#EDF1F5` | Blue mixed 9% into charcoal |
+| Example block fill | `#EDF3EF` | Sage mixed 10% into charcoal |
+| Emphasis block fill | Warm cream `#F7F2E6` | Ochre mixed 9% into charcoal |
 
-The opening and section slides combine a short MIT-red rule with mauve and teal
-rules. MIT red (`#750014`) and silver gray (`#8B959E`) remain available as named
-colors, following the [MIT Brand Guide](https://brand.mit.edu/color/).
+Opening and section slides use a short MIT-red rule. MIT red (`#750014`) and
+silver gray (`#8B959E`) remain available as named colors, following the
+[MIT Brand Guide](https://brand.mit.edu/color/). The other colors are custom
+theme choices. Ochre is used for secondary decoration and plot marks rather
+than small text on light backgrounds.
+
 The light canvas stays white so white-background figures blend naturally;
-dark-mode figures retain their deliberate white panel.
-
-The illustrative plot uses blue, orange, and teal from
-[Paul Tol's Vibrant scheme](https://sronpersonalpages.nl/~pault/#sec:qualitative),
-with different markers and line styles. These plot colors are separate from
-the slide palette and are preserved in both modes. The theme never recolors
-imported figures.
+dark-mode figures retain their deliberate white panel. The illustrative plot
+uses navy, teal, and ochre with different markers and line styles. Plot colors
+are preserved in both modes; the theme never recolors imported figures.
 
 ## Build the examples
 

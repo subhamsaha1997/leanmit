@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.1 Colorful mathematical light and dark theme]
+\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.2 Academic light and dark theme]
 
 \RequirePackage{iftex}
 \ifPDFTeX
@@ -41,56 +41,52 @@
   \linespread{1.06}
 \fi
 
-% Catppuccin Latte / Mocha accents; MIT red remains an institutional mark.
+% Deep academic colors, with MIT burgundy as the principal emphasis.
 % White is retained for the light canvas so imported white figures blend.
 \definecolor{mitred}{HTML}{750014}
 \definecolor{mitgrey}{HTML}{8B959E}
 \colorlet{mitmaroon}{mitred}
-\definecolor{espresso}{HTML}{4C4F69}
-\definecolor{inknavy}{HTML}{1E66F5}
-\definecolor{linen}{HTML}{EFF1F5}
-\definecolor{blush}{HTML}{F5E7EE}
-\definecolor{leanmit@mutedlight}{HTML}{5C5F77}
-\definecolor{leanmit@blue}{HTML}{1E66F5}
-\definecolor{leanmit@mauve}{HTML}{8839EF}
-\definecolor{leanmit@teal}{HTML}{179299}
-\definecolor{leanmit@green}{HTML}{40A02B}
-\definecolor{leanmit@peach}{HTML}{FE640B}
-\definecolor{leanmit@red}{HTML}{D20F39}
-\definecolor{leanmit@base}{HTML}{1E1E2E}
-\definecolor{leanmit@ivory}{HTML}{CDD6F4}
-\definecolor{leanmit@muteddark}{HTML}{BAC2DE}
+\definecolor{espresso}{HTML}{282828}
+\definecolor{inknavy}{HTML}{20354D}
+\definecolor{linen}{HTML}{F7F2E6}
+\definecolor{blush}{HTML}{F4E9EB}
+\definecolor{leanmit@mutedlight}{HTML}{59636C}
+\definecolor{leanmit@navy}{HTML}{20354D}
+\definecolor{leanmit@blue}{HTML}{355C7D}
+\definecolor{leanmit@teal}{HTML}{276A65}
+\definecolor{leanmit@ochre}{HTML}{A77B32}
+\colorlet{leanmit@red}{mitred}
+\definecolor{leanmit@base}{HTML}{20252B}
+\definecolor{leanmit@ivory}{HTML}{E8E6E0}
+\definecolor{leanmit@muteddark}{HTML}{B6BDC4}
 \colorlet{leanmit@background}{white}
 \colorlet{leanmit@text}{espresso}
 \colorlet{leanmit@muted}{leanmit@mutedlight}
+\definecolor{leanmit@surface}{HTML}{EDF1F5}
+\definecolor{leanmit@highlight}{HTML}{F7F2E6}
+\definecolor{leanmit@example}{HTML}{EDF3EF}
 \ifleanmit@dark
-  \definecolor{leanmit@blue}{HTML}{89B4FA}
-  \definecolor{leanmit@mauve}{HTML}{CBA6F7}
-  \definecolor{leanmit@teal}{HTML}{94E2D5}
-  \definecolor{leanmit@green}{HTML}{A6E3A1}
-  \definecolor{leanmit@peach}{HTML}{FAB387}
-  \definecolor{leanmit@red}{HTML}{F38BA8}
+  \definecolor{leanmit@navy}{HTML}{B6C9DD}
+  \definecolor{leanmit@blue}{HTML}{A7BDD3}
+  \definecolor{leanmit@teal}{HTML}{A8C2B2}
+  \definecolor{leanmit@ochre}{HTML}{C8AE78}
+  \definecolor{leanmit@red}{HTML}{D4A0A8}
   \colorlet{leanmit@background}{leanmit@base}
   \colorlet{leanmit@text}{leanmit@ivory}
   \colorlet{leanmit@muted}{leanmit@muteddark}
+  \colorlet{leanmit@surface}{leanmit@blue!9!leanmit@base}
+  \colorlet{leanmit@highlight}{leanmit@ochre!9!leanmit@base}
+  \colorlet{leanmit@example}{leanmit@teal!10!leanmit@base}
 \fi
-\colorlet{leanmit@heading}{leanmit@mauve}
+\colorlet{leanmit@heading}{leanmit@navy}
 \colorlet{leanmit@accent}{leanmit@red}
 \colorlet{leanmit@rule}{mitgrey!30!leanmit@background}
-% Tinted blocks are distinct, with readable title shades in light mode.
-\colorlet{leanmit@surface}{leanmit@blue!9!leanmit@background}
-\colorlet{leanmit@highlight}{leanmit@red!9!leanmit@background}
-\colorlet{leanmit@example}{leanmit@teal!10!leanmit@background}
 \colorlet{leanmit@blockheading}{leanmit@blue}
 \colorlet{leanmit@exampleheading}{leanmit@teal}
-\ifleanmit@dark\else
-  \colorlet{leanmit@blockheading}{leanmit@blue!80!black}
-  \colorlet{leanmit@exampleheading}{leanmit@teal!75!black}
-\fi
 % Legacy palette names remain available to existing presentations.
 \colorlet{coral}{leanmit@accent}
 \colorlet{slate}{leanmit@muted}
-\colorlet{saffron}{leanmit@peach}
+\colorlet{saffron}{leanmit@ochre}
 
 \setbeamercolor{normal text}{fg=leanmit@text,bg=leanmit@background}
 \setbeamercolor{background canvas}{bg=leanmit@background}
@@ -169,9 +165,7 @@
 
 \setbeamertemplate{title page}{%
   \vbox{}\vfill
-  {\color{mitred}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
-   \color{leanmit@mauve}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
-   \color{leanmit@teal}\rule{.045\textwidth}{2pt}\par}
+  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
   \vskip1.2em
   {\raggedright\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
   \ifx\insertsubtitle\@empty\else
@@ -194,9 +188,7 @@
 
 \setbeamertemplate{section page}{%
   \vbox{}\vfill
-  {\color{mitred}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
-   \color{leanmit@mauve}\rule{.045\textwidth}{2pt}\hspace{.012\textwidth}%
-   \color{leanmit@teal}\rule{.045\textwidth}{2pt}\par}
+  {\color{mitred}\rule{.1\textwidth}{2pt}\par}
   \vskip1em
   {\color{leanmit@muted}\small SECTION \insertsectionnumber\par}
   \vskip.5em
@@ -233,7 +225,7 @@
           \paperwidth * min(1,max(0,\insertframenumber/max(1,\insertmainframenumber)))}
         \fill[leanmit@rule] (current page.south west)
           rectangle ([yshift=1.1pt]current page.south east);
-        \fill[leanmit@mauve] (current page.south west)
+        \fill[leanmit@accent] (current page.south west)
           rectangle ([xshift=\leanmit@progresswidth,yshift=1.1pt]current page.south west);
       \end{tikzpicture}%
     \fi
