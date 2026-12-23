@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeleanmit}[2026/12/21 v1.2 Academic light and dark theme]
+\ProvidesPackage{beamerthemeleanmit}[2026/12/23 v1.3 Academic light and dark theme]
 
 \RequirePackage{iftex}
 \ifPDFTeX
@@ -19,7 +19,8 @@
 \newif\ifleanmit@sections \leanmit@sectionstrue
 \newif\ifleanmit@subsections
 \newif\ifleanmit@fonts \leanmit@fontstrue
-\newif\ifleanmit@figurepanels \leanmit@figurepanelstrue
+\newif\ifleanmit@figurepanels
+\newif\ifleanmit@figureblend \leanmit@figureblendtrue
 \DeclareOptionBeamer{dark}{\leanmit@darktrue}
 \DeclareOptionBeamer{light}{\leanmit@darkfalse}
 \DeclareOptionBeamer{progress}[true]{\csname leanmit@progress#1\endcsname}
@@ -27,18 +28,41 @@
 \DeclareOptionBeamer{subsections}[true]{\csname leanmit@subsections#1\endcsname}
 \DeclareOptionBeamer{fonts}[true]{\csname leanmit@fonts#1\endcsname}
 \DeclareOptionBeamer{figurepanels}[true]{\csname leanmit@figurepanels#1\endcsname}
+\DeclareOptionBeamer{figureblend}[true]{\csname leanmit@figureblend#1\endcsname}
+\def\leanmit@font{latinmodern}
+\DeclareOptionBeamer{font}{\def\leanmit@font{#1}}
 \ProcessOptionsBeamer
 
-% A consistent Computer Modern-derived family for text and mathematics.
+% Matching text and mathematics: font=latinmodern (default) or font=palatino.
 % Keep traditional LaTeX math commands and AMS symbols; no unicode-math needed.
+\def\leanmit@latinmodern{latinmodern}
+\def\leanmit@palatino{palatino}
 \ifleanmit@fonts
-  \RequirePackage{lmodern}
   \usefonttheme{serif}
   \usefonttheme{professionalfonts}
-  \setmainfont{Latin Modern Roman}[Ligatures=TeX]
-  \setsansfont{Latin Modern Sans}[Ligatures=TeX]
-  \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
-  \linespread{1.06}
+  \ifx\leanmit@font\leanmit@palatino
+    \RequirePackage{mathpazo}
+    % Load by file name so XeLaTeX finds the fonts without installing them.
+    \setmainfont{texgyrepagella}[Extension=.otf,Ligatures=TeX,
+      UprightFont=*-regular,BoldFont=*-bold,
+      ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+    \setsansfont{lmsans10}[Extension=.otf,Ligatures=TeX,
+      UprightFont=*-regular,BoldFont=*-bold,
+      ItalicFont=*-oblique,BoldItalicFont=*-boldoblique]
+    \setmonofont{lmmono10}[Extension=.otf,Scale=MatchLowercase,
+      UprightFont=*-regular,ItalicFont=*-italic]
+    \linespread{1.03}
+  \else
+    \ifx\leanmit@font\leanmit@latinmodern\else
+      \PackageWarning{beamerthemeleanmit}
+        {Unknown font '\leanmit@font', using latinmodern}
+    \fi
+    \RequirePackage{lmodern}
+    \setmainfont{Latin Modern Roman}[Ligatures=TeX]
+    \setsansfont{Latin Modern Sans}[Ligatures=TeX]
+    \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+    \linespread{1.06}
+  \fi
 \fi
 
 % Deep academic colors, with MIT burgundy as the principal emphasis.
@@ -258,8 +282,57 @@
 \newtcolorbox{examplebox}[1][]{leanmit box,colback=leanmit@example,
   borderline west={1.4pt}{0pt}{leanmit@exampleheading},#1}
 
-% Figures are white panels, including captions. Do not alter image bytes,
-% transparency, graphics options, or inline images outside a figure.
+% Blend imported graphics into whatever is behind them, without editing files.
+% Light: white multiplies away. Dark: invert lightness but keep hues, then
+% screen the result, so white becomes the background and black becomes ivory.
+% \leanmitoriginalfigures (scoped to the current group) opts out, e.g. photos.
+\newcommand{\leanmitoriginalfigures}{\leanmit@figureblendfalse}
+\definecolor{leanmit@figureink}{HTML}{E5E2DA}
+\newsavebox{\leanmit@figurebox}
+\newcommand{\leanmit@blendfigure}{%
+  \leavevmode
+  \begin{tikzpicture}[baseline=0pt,inner sep=0pt,outer sep=0pt]
+    \ifleanmit@dark
+      % Clip just inside the edge to avoid an antialiasing hairline.
+      \useasboundingbox (0,0) rectangle (\wd\leanmit@figurebox,\ht\leanmit@figurebox);
+      \clip (.4pt,.4pt) rectangle
+        ([shift={(-.4pt,-.4pt)}]\wd\leanmit@figurebox,\ht\leanmit@figurebox);
+      % The outer scope sets how the finished group meets the slide.
+      \begin{scope}[blend mode=screen]
+      \begin{scope}[transparency group={isolated=true}]
+        \fill[white] (0,0) rectangle (\wd\leanmit@figurebox,\ht\leanmit@figurebox);
+        \node[anchor=south west] at (0,0) {\usebox\leanmit@figurebox};
+        \begin{scope}[blend mode=difference]
+          \fill[white] (0,0) rectangle (\wd\leanmit@figurebox,\ht\leanmit@figurebox);
+        \end{scope}
+        \begin{scope}[blend mode=hue]
+        \begin{scope}[transparency group]
+          \node[anchor=south west] at (0,0) {\usebox\leanmit@figurebox};
+        \end{scope}
+        \end{scope}
+        \begin{scope}[blend mode=multiply]
+          \fill[leanmit@figureink] (0,0) rectangle (\wd\leanmit@figurebox,\ht\leanmit@figurebox);
+        \end{scope}
+      \end{scope}
+      \end{scope}
+    \else
+      \begin{scope}[blend mode=multiply]
+      \begin{scope}[transparency group]
+        \node[anchor=south west] at (0,0) {\usebox\leanmit@figurebox};
+      \end{scope}
+      \end{scope}
+    \fi
+  \end{tikzpicture}}
+\AtBeginDocument{%
+  \NewCommandCopy{\leanmit@includegraphics}{\includegraphics}%
+  \RenewDocumentCommand{\includegraphics}{D<>{1-} O{} m}{%
+    \only<#1>{%
+      \sbox{\leanmit@figurebox}{\leanmit@includegraphics[#2]{#3}}%
+      \ifleanmit@figurepanels\usebox\leanmit@figurebox
+      \else\ifleanmit@figureblend\leanmit@blendfigure
+      \else\usebox\leanmit@figurebox\fi\fi}}}
+
+% Optional: figurepanels=true puts figures on unaltered white cards instead.
 \ifleanmit@figurepanels
   \BeforeBeginEnvironment{figure}{%
     \begin{tcolorbox}[leanmit box,colback=white,coltext=espresso,

@@ -63,16 +63,21 @@ Use the standard `figure` environment and `\includegraphics`:
 \end{figure}
 ```
 
-Figures and captions sit on a white panel with consistent padding in **both**
-modes. This blends into the light canvas and gives existing plots a deliberate,
-readable surface in dark mode, including figures inside tinted blocks. Use
-`\linewidth` to fit the available panel width. Image pixels, transparency,
-embedded labels, and graphics options are not modified. Off-white backgrounds
-and borders embedded in an image will remain visible.
+Images added with `\includegraphics` blend into the slide or block behind them:
 
-Inline images outside `figure` are untouched. For graphics already prepared
-for the selected slide background, disable panels with `figurepanels=false`.
-Transparent plots must have appropriate label and axis colors for their background.
+- **Light mode:** white areas take on the background color.
+- **Dark mode:** lightness is inverted and hues are kept, so white becomes the
+  background and black text becomes ivory. The files are not modified.
+
+Photographs and logos should not be inverted. Keep their colors with a scoped
+switch:
+
+```latex
+{\leanmitoriginalfigures\includegraphics[width=\linewidth]{photo.jpg}}
+```
+
+Blending relies on PDF blend modes, so check it in the viewer you present with.
+Drawings made directly in TikZ are not filtered; use theme colors for those.
 
 ## Optional theme settings
 
@@ -88,7 +93,9 @@ The defaults are sufficient for a complete talk. Options can be combined:
 | `progress=false` | `true` | Hide the progress bar; retain slide numbers |
 | `sections=false` | `true` | Disable automatic section slides |
 | `subsections=true` | `false` | Enable automatic subsection slides |
-| `figurepanels=false` | `true` | Leave standard figure backgrounds unchanged |
+| `figureblend=false` | `true` | Leave imported images unchanged |
+| `figurepanels=true` | `false` | Put `figure` environments on white cards, unfiltered |
+| `font=palatino` | `latinmodern` | Palatino text (TeX Gyre Pagella) with `mathpazo` math |
 | `fonts=false` | `true` | Keep the document's font choices |
 
 Latin Modern Roman is used for body text and headings, Latin Modern Mono for
@@ -136,10 +143,8 @@ silver gray (`#8B959E`) remain available as named colors, following the
 theme choices. Ochre is used for secondary decoration and plot marks rather
 than small text on light backgrounds.
 
-The light canvas stays white so white-background figures blend naturally;
-dark-mode figures retain their deliberate white panel. The illustrative plot
-uses navy, teal, and ochre with different markers and line styles. Plot colors
-are preserved in both modes; the theme never recolors imported figures.
+The light canvas is white. The illustrative plot uses navy, teal, and ochre with
+different markers and line styles, so series stay distinct in both modes.
 
 ## Build the examples
 
