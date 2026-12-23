@@ -2,9 +2,9 @@
 
 A Beamer theme for mathematical and scientific talks. Deep navy headings,
 MIT burgundy, teal, and muted ochre give the slides a restrained academic
-palette. Latin Modern provides consistent text and mathematics. A charcoal
-dark edition uses softer blue, sage, and rose accents. This is not an official
-MIT template.
+palette. Choose Latin Modern (default) or Palatino for text and mathematics. A
+charcoal dark edition uses softer blue, sage, and rose accents. This is not an
+official MIT template.
 
 | Light | Dark |
 | --- | --- |
@@ -12,7 +12,8 @@ MIT template.
 
 Review the complete [light example](example.pdf) and [dark example](example-dark.pdf).
 Both use the same content, including equations, a theorem, a plot, a table,
-a wrapping heading, and backup material.
+a wrapping heading, and backup material. The examples and previews use Palatino
+in 4:3 at 10 pt.
 
 ## Use it
 
@@ -98,16 +99,24 @@ The defaults are sufficient for a complete talk. Options can be combined:
 | `font=palatino` | `latinmodern` | Palatino text (TeX Gyre Pagella) with `mathpazo` math |
 | `fonts=false` | `true` | Keep the document's font choices |
 
-Latin Modern Roman is used for body text and headings, Latin Modern Mono for
-code, and the matching traditional Latin Modern mathematics fonts for equations.
-The family is included in standard TeX distributions; no system-font installation
-or proprietary font is needed. Bold headings, slightly more generous leading,
-and consistent serif typography keep mathematical slides coherent.
+### Fonts
 
-The theme uses `lmodern` with Beamer's serif and professional-font settings,
-retaining traditional LaTeX and AMS math commands (including `\mathbb`,
-`\mathcal`, `\boldsymbol`, and matrices). It does not load `unicode-math`.
-`fonts=false` leaves font selection and math setup to the document.
+| Setting | Text | Mathematics | Code |
+| --- | --- | --- | --- |
+| `font=latinmodern` (default) | Latin Modern Roman | Latin Modern (`lmodern`) | Latin Modern Mono |
+| `font=palatino` | TeX Gyre Pagella | `mathpazo` | Latin Modern Mono |
+
+```latex
+\usetheme[font=palatino]{leanmit}
+```
+
+These fonts come with standard TeX distributions. Both choices keep traditional
+LaTeX and AMS math commands (including `\mathbb`, `\mathcal`, `\boldsymbol`,
+and matrices) and do not load `unicode-math`. `fonts=false` leaves font selection
+and math setup to the document.
+
+If XeLaTeX reports that it cannot find a Latin Modern font, use LuaLaTeX or
+`font=palatino`, which loads its fonts by file name.
 
 Native `block`, `alertblock`, `exampleblock`, and theorem environments share
 consistent spacing and padding. The old `alertbox`, `highlightbox`, and
@@ -149,16 +158,18 @@ different markers and line styles, so series stay distinct in both modes.
 ## Build the examples
 
 Install a TeX distribution with Beamer, `fontspec`, `lmodern`, `tcolorbox`,
-TikZ, `etoolbox`, and `latexmk`. Then run:
+TikZ, `etoolbox`, and `latexmk`. The examples also need `mathpazo` and TeX Gyre
+Pagella. Then run:
 
 ```sh
 make             # builds example.pdf and example-dark.pdf
 make clean       # removes auxiliary files, preserves PDFs
 ```
 
-The example uses widescreen 16:9 at 11 pt. The theme also supports 4:3;
-content may need reflowing to fit the narrower canvas. Keep body text readable
-instead of shrinking an entire slide.
+The examples use 4:3 at 10 pt; set the aspect ratio and size in `example.tex` and
+`example-dark.tex`. The theme also supports widescreen (`aspectratio=169`). Check
+for reflow after changing either, and keep body text readable instead of
+shrinking an entire slide.
 
 The plot in `examples/results.pdf` uses synthetic data and is included for
 reproducibility; its source is `examples/results.py` (requires Matplotlib).
@@ -168,7 +179,7 @@ are ignored.
 
 ## Compatibility checks
 
-GitHub Actions builds both examples and the 4:3 compatibility sample with
+GitHub Actions builds both examples and the compatibility sample with
 LuaLaTeX and XeLaTeX, and rejects overflowing boxes or missing characters.
 The sample covers long titles, optional dividers, overlays, fragile code,
 legacy boxes, figures nested in blocks, mathematical alphabets and symbols,
