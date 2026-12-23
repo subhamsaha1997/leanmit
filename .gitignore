@@ -11,3 +11,4 @@
 *.xdv
 *.bak
 /smoke-*.pdf
+/build/

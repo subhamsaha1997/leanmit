@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\title{The \textsf{leanmit} Beamer theme}
+\author{Subham Saha\\\texttt{subhamsaha0216@gmail.com}}
+\date{Version 1.3 --- 2026/12/23}
+\begin{document}
+\maketitle
+
+\noindent A Beamer theme for mathematical and scientific talks, with light and
+dark editions. It is an independent project, not an official MIT template, and
+is not affiliated with or endorsed by MIT.
+
+\section{Usage}
+Compile with Lua\LaTeX{} or Xe\LaTeX; pdf\LaTeX{} is not supported.
+\begin{verbatim}
+\documentclass[aspectratio=169]{beamer}
+\usetheme{leanmit}
+\title{A clear research question}
+\author{Your Name}
+\begin{document}
+\maketitle
+\section{Motivation}
+\begin{frame}{The central idea}
+  \begin{block}{Evidence}
+    Explain what supports the claim.
+  \end{block}
+\end{frame}
+\end{document}
+\end{verbatim}
+Compile twice so that the progress bar is correct. Frames after
+\verb|\appendix| are labelled ``Backup'' and numbered separately.
+
+\section{Options}
+\begin{tabular}{@{}l l p{0.48\textwidth}@{}}
+\toprule
+Option & Default & Effect \\
+\midrule
+\texttt{dark}, \texttt{light} & \texttt{light} & Select the palette \\
+\texttt{font=palatino} & \texttt{latinmodern} & TeX Gyre Pagella text, \textsf{mathpazo} mathematics \\
+\texttt{fonts=false} & \texttt{true} & Keep the document's fonts \\
+\texttt{progress=false} & \texttt{true} & Hide the progress bar \\
+\texttt{sections=false} & \texttt{true} & No section slides \\
+\texttt{subsections=true} & \texttt{false} & Add subsection slides \\
+\texttt{figureblend=false} & \texttt{true} & Leave images unchanged \\
+\texttt{figurepanels=true} & \texttt{false} & Put \texttt{figure} environments on white cards \\
+\bottomrule
+\end{tabular}
+
+\section{Figures}
+Images included with \verb|\includegraphics| blend into the background. In light
+mode, white areas take on the background colour. In dark mode, lightness is
+inverted and hues are kept. The image files are not modified. Keep the original
+colours of photographs and logos with a scoped switch:
+\begin{verbatim}
+{\leanmitoriginalfigures\includegraphics{photo.jpg}}
+\end{verbatim}
+This relies on PDF blend modes, whose rendering can differ between viewers.
+Drawings made directly in Ti\textit{k}Z are not filtered.
+
+\section{Boxes and colours}
+The standard \texttt{block}, \texttt{alertblock}, \texttt{exampleblock} and
+theorem environments are styled. The theme also provides
+\texttt{highlightbox}, \texttt{alertbox} and \texttt{examplebox}, and the colour
+names \texttt{mitred}, \texttt{mitgrey}, \texttt{inknavy}, \texttt{espresso},
+\texttt{linen} and \texttt{blush}. Use \verb|\alert| for emphasis that reads well
+in both modes.
+
+\section{License}
+Copyright 2026 Subham Saha. This work may be distributed and/or modified under
+the \LaTeX{} Project Public License, version 1.3c or later:
+\url{https://www.latex-project.org/lppl.txt}.
+\end{document}

@@ -115,9 +115,6 @@ LaTeX and AMS math commands (including `\mathbb`, `\mathcal`, `\boldsymbol`,
 and matrices) and do not load `unicode-math`. `fonts=false` leaves font selection
 and math setup to the document.
 
-If XeLaTeX reports that it cannot find a Latin Modern font, use LuaLaTeX or
-`font=palatino`, which loads its fonts by file name.
-
 Native `block`, `alertblock`, `exampleblock`, and theorem environments share
 consistent spacing and padding. The old `alertbox`, `highlightbox`, and
 `examplebox` environments remain available for existing documents, but are
@@ -179,14 +176,26 @@ are ignored.
 
 ## Compatibility checks
 
-GitHub Actions builds both examples and the compatibility sample with
-LuaLaTeX and XeLaTeX, and rejects overflowing boxes or missing characters.
-The sample covers long titles, optional dividers, overlays, fragile code,
-legacy boxes, figures nested in blocks, mathematical alphabets and symbols,
-plain slides, and appendix numbering.
-To run it locally, choose an engine and use:
+The sample in `tests/smoke.tex` covers long titles, optional dividers, overlays,
+fragile code, legacy boxes, figures nested in blocks, mathematical alphabets and
+symbols, plain slides, and appendix numbering.
+To run it, choose an engine and use:
 
 ```sh
 latexmk -lualatex -halt-on-error -jobname=smoke-light tests/smoke.tex
 latexmk -lualatex -halt-on-error -jobname=smoke-dark -usepretex='\def\DarkTest{1}' tests/smoke.tex
 ```
+
+## CTAN release
+
+```sh
+make ctan        # builds build/leanmit.zip
+```
+
+## License
+
+Copyright 2026 Subham Saha <subhamsaha0216@gmail.com>.
+
+This material is subject to the
+[LaTeX Project Public License 1.3c](https://www.latex-project.org/lppl/lppl-1-3c/)
+or any later version. LPPL maintenance status: maintained.
